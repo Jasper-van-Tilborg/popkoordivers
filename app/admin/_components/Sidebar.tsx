@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent,
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { NIEUWS_OPENBAAR } from "@/lib/zichtbaar";
 import { IconCalendar, IconNewspaper, IconUsers, IconEye, IconCamera } from "@/components/icons";
 import { CURVE, DUUR, knopVoor, naStart, schuifNaar } from "./paginaWissel";
 import { IconHome, IconPost, IconStukken, IconMicro, IconDans, IconLogboek, IconHartslag, IconGroep, IconGrafiek } from "./iconen";
@@ -25,7 +26,7 @@ const LEDEN_BIJ: [string, string][] = [
 ];
 const WEBSITE_BIJ: [string, string][] = [
   ["/admin/agenda", "/agenda"],
-  ["/admin/nieuws", "/nieuws"],
+  ...(NIEUWS_OPENBAAR ? [["/admin/nieuws", "/nieuws"] as [string, string]] : []),
   ["/admin/albums", "/media"],
 ];
 const bijbehorend = (lijst: [string, string][], pad: string, anders: string) =>

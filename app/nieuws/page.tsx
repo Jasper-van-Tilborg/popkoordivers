@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import { NIEUWS_OPENBAAR } from "@/lib/zichtbaar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
@@ -15,6 +17,7 @@ const cardGradients = [
 ];
 
 export default async function NieuwsPage() {
+  if (!NIEUWS_OPENBAAR) notFound();
   const supabase = await createClient();
   const { data: berichten } = await supabase
     .from("berichten")
