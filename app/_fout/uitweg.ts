@@ -23,7 +23,7 @@ export function siteUitweg(pad: string | null): { hoofd: Uitweg; rest: Uitweg[] 
 
 const LEDEN: Record<string, Uitweg> = {
   fotos: { href: "/leden/fotos", label: "Naar Foto's" },
-  opnames: { href: "/leden/opnames", label: "Naar Opnames" },
+  opnames: { href: "/leden/opnames", label: "Naar Oefenbestanden" },
   choreo: { href: "/leden/choreo", label: "Naar Choreografie" },
   nieuwsbrieven: { href: "/leden/nieuwsbrieven", label: "Naar Nieuwsbrieven" },
 };
@@ -37,7 +37,7 @@ export function ledenUitweg(pad: string | null): Uitweg {
 const ADMIN: Uitweg[] = [
   { href: "/admin/agenda", label: "Naar Agenda" },
   { href: "/admin/nieuws", label: "Naar Nieuws" },
-  { href: "/admin/bestanden/opnames", label: "Naar Opnames" },
+  { href: "/admin/bestanden/opnames", label: "Naar Oefenbestanden" },
   { href: "/admin/bestanden/choreo", label: "Naar Choreografie" },
   { href: "/admin/bestanden/nieuwsbrieven", label: "Naar Nieuwsbrieven" },
   { href: "/admin/bestanden/alv", label: "Naar ALV-stukken" },
@@ -45,6 +45,7 @@ const ADMIN: Uitweg[] = [
   { href: "/admin/organisatie", label: "Naar Wie is wie" },
   { href: "/admin/gebruikers", label: "Naar Gebruikers" },
   { href: "/admin/activiteit", label: "Naar Activiteit" },
+  { href: "/admin/bezoekers", label: "Naar Bezoekers" },
   { href: "/admin/sitestatus", label: "Naar Sitestatus" },
 ];
 

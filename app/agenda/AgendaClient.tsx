@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import RevealText from "@/components/RevealText";
+import Pijl from "@/components/Pijl";
 
 interface AgendaItem {
   id: number;
@@ -52,7 +53,7 @@ export default function AgendaClient({ komend, archief }: Props) {
             />
             <Reveal direct delay={180}>
               <p style={{ fontSize: "clamp(15px, 1.6vw, 18px)", lineHeight: 1.7, color: "rgba(255,255,255,0.82)", maxWidth: "520px", margin: 0 }}>
-                Waar en wanneer je ons live kunt horen — komende optredens en een terugblik op eerdere.
+                Beleef onze muziek live! Bekijk onze aankomende optredens en geniet nog even na met beelden van eerdere muzikale momenten.
               </p>
             </Reveal>
           </div>
@@ -93,7 +94,7 @@ export default function AgendaClient({ komend, archief }: Props) {
                 <Reveal style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", flexWrap: "wrap", gap: "12px 24px", marginBottom: "8px" }}>
                   <h2 style={sectieKop}>Eerdere optredens</h2>
                   <Link href="/media" className="pijl-link agenda-media-link">
-                    Naar foto&apos;s &amp; video&apos;s →
+                    Naar foto&apos;s &amp; video&apos;s <Pijl />
                   </Link>
                 </Reveal>
 
@@ -138,7 +139,7 @@ export default function AgendaClient({ komend, archief }: Props) {
                   <h3 style={{ fontSize: "clamp(20px, 3vw, 28px)", fontWeight: 800, color: "#111", margin: 0, letterSpacing: "-0.02em" }}>Popkoor Divers uitnodigen voor een optreden</h3>
                 </div>
                 <Link href="/contact#boeken" className="btn boek-knop">
-                  Aanvraag doen →
+                  Aanvraag doen <Pijl />
                 </Link>
               </div>
             </Reveal>

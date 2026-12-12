@@ -8,6 +8,7 @@ import DetailKop from "@/components/DetailKop";
 import { IconCalendar, IconNewspaper } from "@/components/icons";
 import { createClient } from "@/lib/supabase/server";
 import YoutubeVideo from "./YoutubeVideo";
+import Pijl from "@/components/Pijl";
 
 export const dynamic = "force-dynamic";
 
@@ -108,7 +109,7 @@ export default async function NieuwsDetailPage({ params, searchParams }: { param
                       <span className="nd-meer-tekst">
                         <span className="nd-meer-datum">{b.datum}</span>
                         <span className="nd-meer-titel">{b.titel}</span>
-                        <span className="nd-meer-lees">Lees verder →</span>
+                        <span className="nd-meer-lees">Lees verder <Pijl /></span>
                       </span>
                     </Link>
                   </Reveal>

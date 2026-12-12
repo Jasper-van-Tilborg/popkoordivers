@@ -6,6 +6,8 @@ import Reveal from "@/components/Reveal";
 import DetailKop from "@/components/DetailKop";
 import { IconCalendar, IconClock, IconMapPin } from "@/components/icons";
 import { createClient } from "@/lib/supabase/server";
+import { huidigeSessie } from "@/lib/auth";
+import Pijl from "@/components/Pijl";
 
 export const dynamic = "force-dynamic";
 
@@ -39,10 +41,11 @@ export default async function AgendaDetailPage({ params, searchParams }: { param
     : van === "fotos" ? { href: "/leden/fotos#optredens", label: "Terug naar foto's" }
     : { href: "/agenda", label: "Terug naar agenda" };
   const supabase = await createClient();
-  const [{ data: event }, { data: komend }, { data: eerder }] = await Promise.all([
+  const [{ data: event }, { data: komend }, { data: eerder }, ingelogd] = await Promise.all([
     supabase.from("agenda").select("*").eq("id", Number(id)).eq("gepubliceerd", true).single(),
     supabase.from("agenda").select("id, titel, datum, datum_sorteer, locatie").eq("gepubliceerd", true).neq("id", Number(id)).gte("datum_sorteer", vandaag()).order("datum_sorteer").limit(3),
     supabase.from("agenda").select("id, titel, datum, datum_sorteer, locatie").eq("gepubliceerd", true).neq("id", Number(id)).lt("datum_sorteer", vandaag()).order("datum_sorteer", { ascending: false }).limit(3),
+    huidigeSessie(),
   ]);
 
   if (!event) notFound();
@@ -54,6 +57,8 @@ export default async function AgendaDetailPage({ params, searchParams }: { param
   const meer = meerKomend ? komend ?? [] : eerder ?? [];
   const meerKop = !meerKomend ? "Eerdere optredens" : isKomend ? "Meer optredens" : "Onze komende optredens";
   const inAgenda = isKomend && !!event.datum_sorteer;
+  // De link naar de foto's in de ledenomgeving alleen voor wie is ingelogd
+  const ledenFotos = !isKomend && !event.fotos_url && !!ingelogd;
   // Alleen " uur" achter een echte tijd, niet achter bijv. "middag"
   const tijd = event.tijd && (/\d$/.test(event.tijd.trim()) ? `${event.tijd} uur` : event.tijd);
   const route = event.locatie && `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(event.locatie)}`;
@@ -106,28 +111,29 @@ export default async function AgendaDetailPage({ params, searchParams }: { param
                       <dt><IconMapPin size={18} /> Locatie</dt>
                       <dd>
                         {event.locatie}
-                        {route && <a href={route} target="_blank" rel="noopener noreferrer" className="ad-route">Route plannen →</a>}
+                        {route && <a href={route} target="_blank" rel="noopener noreferrer" className="ad-route">Route plannen <Pijl /></a>}
                       </dd>
                     </div>
                   )}
                 </dl>
               </div>
 
-              {(event.beschrijving || event.link || event.fotos_url || !isKomend || inAgenda) && (
+              {(event.beschrijving || event.link || event.fotos_url || ledenFotos || inAgenda) && (
                 <div className="ad-verder">
                   {event.beschrijving && <p className="ad-beschrijving">{event.beschrijving}</p>}
-                  {(event.link || event.fotos_url || !isKomend || inAgenda) && (
+                  {(event.link || event.fotos_url || ledenFotos || inAgenda) && (
                     <div className="ad-knoppen">
                       {event.link && (
-                        <a href={event.link} target="_blank" rel="noopener noreferrer" className="btn btn--primary">Meer info en kaartjes →</a>
+                        <a href={event.link} target="_blank" rel="noopener noreferrer" className="btn btn--primary">Meer info en kaartjes <Pijl /></a>
                       )}
                       {inAgenda && (
                         <a href={`/agenda/${event.id}/ics`} className="btn btn--soft"><IconCalendar size={18} /> Zet in je agenda</a>
                       )}
-                      {event.fotos_url ? (
-                        <a href={event.fotos_url} className="btn btn--soft">Foto&apos;s bekijken →</a>
-                      ) : !isKomend && (
-                        <Link href="/leden/fotos#optredens" className="btn btn--soft">Foto&apos;s in de ledenomgeving →</Link>
+                      {event.fotos_url && (
+                        <a href={event.fotos_url} className="btn btn--soft">Foto&apos;s bekijken <Pijl /></a>
+                      )}
+                      {ledenFotos && (
+                        <Link href="/leden/fotos#optredens" className="btn btn--soft">Foto&apos;s in de ledenomgeving <Pijl /></Link>
                       )}
                     </div>
                   )}
@@ -160,7 +166,7 @@ export default async function AgendaDetailPage({ params, searchParams }: { param
                   );
                 })}
               </div>
-              <Link href="/agenda" className="pijl-link ad-alles">Bekijk de hele agenda →</Link>
+              <Link href="/agenda" className="pijl-link ad-alles">Bekijk de hele agenda <Pijl /></Link>
             </div>
           </section>
         )}

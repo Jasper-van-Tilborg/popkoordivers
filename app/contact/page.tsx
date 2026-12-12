@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import RevealText from "@/components/RevealText";
 import { useInstellingen, useSocials } from "@/components/InstellingenProvider";
+import Pijl from "@/components/Pijl";
 
 type FormStatus = "idle" | "sent";
 
@@ -71,7 +72,7 @@ function toonEersteFout(form: HTMLFormElement) {
 function SubmitBtn({ label, accent = "orange" }: { label: string; accent?: "orange" | "purple" }) {
   return (
     <button type="submit" className={`verzend${accent === "purple" ? " verzend--paars" : ""}`}>
-      {label}
+      {label} <Pijl />
     </button>
   );
 }
@@ -223,9 +224,8 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <p style={{ margin: "0 0 4px", fontSize: "11px", fontWeight: 700, color: "#888", textTransform: "uppercase", letterSpacing: "0.06em" }}>Uitnodigen</p>
                     <a href="#boeken" className="pijl-link">
-                      Aanvraag via formulier hieronder →
+                      Aanvraag optreden <Pijl />
                     </a>
                   </div>
 
@@ -351,7 +351,7 @@ export default function ContactPage() {
                       style={{ minHeight: "100px" }} />
                   </div>
 
-                  <SubmitBtn label="Verstuur aanmelding →" />
+                  <SubmitBtn label="Verstuur aanmelding" />
                 </form>
               </Reveal>
             )}
@@ -373,7 +373,7 @@ export default function ContactPage() {
         >
           <div style={{ maxWidth: "700px", margin: "0 auto", position: "relative", zIndex: 1 }}>
             <Reveal style={{ textAlign: "center", marginBottom: "48px" }}>
-              <RevealText text="Boek ons voor jouw optreden" style={{ fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 800, letterSpacing: "-1.5px", lineHeight: 1.15, color: "#111", margin: "0 0 14px" }} />
+              <RevealText text="Boek ons voor jullie evenement of feest" style={{ fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 800, letterSpacing: "-1.5px", lineHeight: 1.15, color: "#111", margin: "0 0 14px" }} />
               <p style={{ fontSize: "16px", color: "#555", margin: 0, lineHeight: 1.75, maxWidth: "520px", marginLeft: "auto", marginRight: "auto" }}>
                 Voor feesten, jubilea, festivals of een intieme setting — wij zingen. Vraag een vrijblijvende offerte aan via het formulier hieronder.
               </p>
@@ -442,7 +442,7 @@ export default function ContactPage() {
                     <FieldError id="bk-bericht" msg={bkErr.bericht} />
                   </div>
 
-                  <SubmitBtn label="Aanvraag doen →" accent="purple" />
+                  <SubmitBtn label="Aanvraag doen" accent="purple" />
                 </form>
               </Reveal>
             )}

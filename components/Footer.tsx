@@ -34,9 +34,9 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Repetities */}
+          {/* Repetitie */}
           <div>
-            <p style={{ fontSize: "11px", fontWeight: 700, color: "rgba(255,255,255,0.4)", letterSpacing: "0.1em", textTransform: "uppercase", margin: "0 0 16px" }}>Repetities</p>
+            <p style={{ fontSize: "11px", fontWeight: 700, color: "rgba(255,255,255,0.4)", letterSpacing: "0.1em", textTransform: "uppercase", margin: "0 0 16px" }}>Repetitie</p>
             <p style={{ fontSize: "13px", color: "rgba(255,255,255,0.7)", margin: "0 0 4px", fontWeight: 500 }}>{i.repetitie_dag} · {i.repetitie_tijd} uur</p>
             <p style={{ fontSize: "13px", color: "rgba(255,255,255,0.45)", margin: "0 0 4px" }}>{i.repetitie_locatie}</p>
             <p style={{ fontSize: "13px", color: "rgba(255,255,255,0.45)", margin: 0 }}>{i.repetitie_adres}</p>
@@ -48,9 +48,6 @@ export default function Footer() {
             <a href={`mailto:${i.email}`} className="footer-link footer-link--licht">
               {i.email}
             </a>
-            <Link href="/contact#boeken" className="footer-link">
-              Uitnodigen voor een optreden
-            </Link>
           </div>
 
           {/* Volg ons */}
@@ -89,20 +86,9 @@ export default function Footer() {
             © {new Date().getFullYear()} Popkoor Divers
           </p>
           <div style={{ display: "flex", gap: "20px", flexWrap: "wrap" }}>
-            {[
-              ...(i.sponsorkliks ? [{ label: "SponsorKliks", href: i.sponsorkliks }] : []),
-              { label: "Log in", href: "/leden" },
-            ].map((l) =>
-              l.href.startsWith("http") ? (
-                <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="footer-onder">
-                  {l.label}
-                </a>
-              ) : (
-                <Link key={l.label} href={l.href} className="footer-onder">
-                  {l.label}
-                </Link>
-              )
-            )}
+            <Link href="/leden" className="footer-onder">
+              Log in
+            </Link>
           </div>
         </div>
 

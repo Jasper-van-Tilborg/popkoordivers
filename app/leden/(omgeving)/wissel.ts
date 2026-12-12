@@ -6,7 +6,7 @@ import { maakPaginaWissel } from "@/lib/paginaWissel";
 
 export const PAGINAS = [
   { href: "/leden", label: "Overzicht" },
-  { href: "/leden/opnames", label: "Opnames" },
+  { href: "/leden/opnames", label: "Oefenbestanden" },
   { href: "/leden/choreo", label: "Choreo" },
   { href: "/leden/nieuwsbrieven", label: "Nieuwsbrieven" },
   { href: "/leden/fotos", label: "Foto's" },

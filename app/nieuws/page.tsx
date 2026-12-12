@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import RevealText from "@/components/RevealText";
 import { createClient } from "@/lib/supabase/server";
+import Pijl from "@/components/Pijl";
 
 export const dynamic = "force-dynamic";
 
@@ -116,7 +117,7 @@ export default async function NieuwsPage() {
                             {bericht.intro}
                           </p>
                           <span style={{ fontSize: "13px", fontWeight: 700, color: "var(--primary)", display: "inline-flex", alignItems: "center", gap: "4px", marginTop: "auto" }}>
-                            Lees meer →
+                            Lees meer <Pijl />
                           </span>
                         </div>
                       </article>

@@ -14,6 +14,10 @@ function Avatar({ naam, foto, className }: { naam: string; foto: string | null; 
   );
 }
 
+// Smoelenboek en portretten staan uit tot het bestuur erover besluit (AP Diny).
+// Ze blijven in Admin → Wie is wie beheerbaar; op true zetten toont ze weer.
+const SMOELENBOEK_TONEN = false;
+
 const Chevron = () => (
   <span className="leden-album__chevron" aria-hidden="true">
     <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth={2.2} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" /></svg>
@@ -37,7 +41,7 @@ export default async function WieIsWiePage() {
     .map((g) => ({ ...g, contact: bestuursleden.find((l) => l.id === g.contactpersoon_id)?.naam ?? null }));
   const smoelenboek = groepen.find((g) => g.soort === "smoelenboek");
   // Portretten staan in de privé bucket: tijdelijke links (1 uur geldig)
-  const leden = await Promise.all((smoelenboek?.leden ?? []).map(async (l) => ({
+  const leden = !SMOELENBOEK_TONEN ? [] : await Promise.all((smoelenboek?.leden ?? []).map(async (l) => ({
     id: l.id, naam: l.naam, functie: l.functie, initialen: initialen(l.naam), foto: l.foto_key ? await downloadUrl(l.foto_key) : null,
   })));
   // Bestuur en commissies krijgen het portret uit het smoelenboek, als de naam daar (ongeveer) zo in staat
@@ -46,11 +50,11 @@ export default async function WieIsWiePage() {
 
   return (
     <>
-      <Kop titel="Wie is wie" tekst="Het bestuur, de commissies en wie erin zitten, en het smoelenboek van het koor.">
+      <Kop titel="Wie is wie" tekst={SMOELENBOEK_TONEN ? "Het bestuur, de commissies en wie erin zitten, en het smoelenboek van het koor." : "Het bestuur, de commissies en wie erin zitten."}>
         <nav className="wiw-sprong" aria-label="Naar een onderdeel">
           <a href="#bestuur">Bestuur</a>
           {commissies.length > 0 && <a href="#commissies">Commissies</a>}
-          <a href="#smoelenboek">{smoelenboek?.naam ?? "Smoelenboek"}{leden.length > 0 && <span>{leden.length}</span>}</a>
+          {SMOELENBOEK_TONEN && <a href="#smoelenboek">{smoelenboek?.naam ?? "Smoelenboek"}{leden.length > 0 && <span>{leden.length}</span>}</a>}
         </nav>
       </Kop>
 
@@ -108,13 +112,13 @@ export default async function WieIsWiePage() {
         </Sectie>
       )}
 
-      <Sectie titel={smoelenboek?.naam ?? "Smoelenboek"} aantal={leden.length} id="smoelenboek">
+      {SMOELENBOEK_TONEN && <Sectie titel={smoelenboek?.naam ?? "Smoelenboek"} aantal={leden.length} id="smoelenboek">
         {leden.length === 0 ? (
           <p className="leden-leeg">Binnenkort beschikbaar.</p>
         ) : (
           <Smoelenboek leden={leden} stemgroepen={[...STEMGROEPEN]} />
         )}
-      </Sectie>
+      </Sectie>}
     </>
   );
 }

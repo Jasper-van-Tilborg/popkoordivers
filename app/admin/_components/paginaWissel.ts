@@ -17,7 +17,7 @@ export const VOLGORDE = [
   "/admin",
   "/admin/agenda", "/admin/nieuws",
   "/admin/bestanden/opnames", "/admin/bestanden/choreo", "/admin/bestanden/nieuwsbrieven", "/admin/bestanden/alv", "/admin/albums", "/admin/organisatie",
-  "/admin/gebruikers", "/admin/activiteit", "/admin/sitestatus",
+  "/admin/gebruikers", "/admin/activiteit", "/admin/bezoekers", "/admin/sitestatus",
 ];
 
 export const { knopVoor, naStart, wisseltNu, paginaStaat, schuifNaar } = maakPaginaWissel({

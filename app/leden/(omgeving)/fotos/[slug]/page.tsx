@@ -7,6 +7,7 @@ import VideoSpeler from "@/components/VideoSpeler";
 import { Sectie } from "../../Kop";
 import { db } from "../../data";
 import Galerij from "@/components/Galerij";
+import Pijl from "@/components/Pijl";
 
 const meervoud = (n: number, een: string, meer: string) => `${n} ${n === 1 ? een : meer}`;
 
@@ -101,13 +102,13 @@ export default async function AlbumPage({ params }: { params: Promise<{ slug: st
           <nav className="album-verder" aria-label="Ander album">
             {nieuwer ? (
               <Link href={`/leden/fotos/${nieuwer.slug}`} className="leden-kaart album-verder-link" rel="prev">
-                <span className="album-verder-label">← Nieuwer album</span>
+                <span className="album-verder-label"><Pijl richting="links" /> Nieuwer album</span>
                 <span className="album-verder-titel">{nieuwer.titel}</span>
               </Link>
             ) : <span />}
             {ouder && (
               <Link href={`/leden/fotos/${ouder.slug}`} className="leden-kaart album-verder-link album-verder-ouder" rel="next">
-                <span className="album-verder-label">Ouder album →</span>
+                <span className="album-verder-label">Ouder album <Pijl /></span>
                 <span className="album-verder-titel">{ouder.titel}</span>
               </Link>
             )}

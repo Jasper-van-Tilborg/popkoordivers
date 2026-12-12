@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { createClient } from "@/lib/supabase/server";
-import { downloadUrl, getPublicUrl } from "@/lib/r2";
 import { IconCalendar, IconNewspaper, IconCamera, IconMapPin, IconClock } from "@/components/icons";
 import { IconPost, IconStukken, IconMicro, IconDans } from "../_components/iconen";
 import { DateStub } from "../_components/ui";
@@ -29,21 +28,13 @@ export default async function Redactie({ nu }: { nu: Date }) {
   const [komend, concepten, albums, fotos, bestanden] = await Promise.all([
     supabase.from("agenda").select("id, titel, datum_sorteer, locatie, tijd, gepubliceerd").gte("datum_sorteer", vandaag).order("datum_sorteer"),
     supabase.from("berichten").select("id, titel").eq("gepubliceerd", false).order("created_at", { ascending: false }),
-    supabase.from("albums").select("id, titel, datum").order("datum_sorteer", { ascending: false, nullsFirst: false }).order("created_at", { ascending: false }),
-    supabase.from("fotos").select("album_id, r2_key, klein_key, impressies").order("volgorde").order("created_at"),
+    supabase.from("albums").select("id, titel").order("datum_sorteer", { ascending: false, nullsFirst: false }).order("created_at", { ascending: false }),
+    supabase.from("fotos").select("album_id"),
     supabase.from("bestanden").select("categorie, naam, created_at").order("created_at", { ascending: false }),
   ]);
 
   const optredens = komend.data ?? [];
   const alleFotos = fotos.data ?? [];
-
-  // De vier nieuwste albums, met een omslag en het aantal foto's
-  const recent = await Promise.all((albums.data ?? []).slice(0, 4).map(async (a) => {
-    const eigen = alleFotos.filter((f) => f.album_id === a.id);
-    const imp = eigen.find((f) => f.impressies);
-    const cover = imp ? getPublicUrl(imp.klein_key ?? imp.r2_key) : eigen[0] ? await downloadUrl(eigen[0].klein_key ?? eigen[0].r2_key) : null;
-    return { ...a, aantal: eigen.length, cover };
-  }));
 
   // Wat nog af moet, elk met een link naar precies dat item
   const taken: Taak[] = [
@@ -80,29 +71,6 @@ export default async function Redactie({ nu }: { nu: Date }) {
 
       <div className="adm-grid-overzicht">
         <div>
-          <section className="adm-blok">
-            <div className="adm-blok-kop"><h2>Foto&apos;s toevoegen</h2><Link href="/admin/albums">Alle albums</Link></div>
-            {recent.length === 0 ? (
-              <p className="adm-blok-leeg">Nog geen albums. <Link href="/admin/albums?nieuw">Maak het eerste fotoalbum.</Link></p>
-            ) : (
-              <ul className="adm-list">
-                {recent.map((a) => (
-                  <li key={a.id} className="adm-row adm-row--thumb">
-                    <span className="adm-thumb">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      {a.cover ? <img src={a.cover} alt="" loading="lazy" /> : <IconCamera size={18} />}
-                    </span>
-                    <div className="adm-main-col">
-                      <Link className="adm-title" href={`/admin/albums/${a.id}`}>{a.titel}</Link>
-                      <div className="adm-meta"><span>{a.aantal === 1 ? "1 foto" : `${a.aantal} foto's`}</span>{a.datum && <span>{a.datum}</span>}</div>
-                    </div>
-                    <span className="adm-pill adm-pill--actie">Foto&apos;s toevoegen</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-
           <section className="adm-blok">
             <div className="adm-blok-kop"><h2>Binnenkort</h2><Link href="/admin/agenda">Hele agenda</Link></div>
             {optredens.length === 0 ? (

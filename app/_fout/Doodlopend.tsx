@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import RevealText from "@/components/RevealText";
 import type { Uitweg } from "./uitweg";
+import Pijl from "@/components/Pijl";
 
 // De opzet van de 404- en foutpagina van de site: menu, oranje kop met één uitweg, footer.
 export default function Doodlopend({ titel, tekst, acties, verder }: { titel: string; tekst: string; acties: ReactNode; verder?: Uitweg[] }) {
@@ -39,7 +40,7 @@ export default function Doodlopend({ titel, tekst, acties, verder }: { titel: st
                   {verder.map((v) => (
                     <li key={v.href}>
                       <Link href={v.href} className="doodlopend-kaart card-hover">
-                        {v.label}<span aria-hidden="true">→</span>
+                        {v.label}<Pijl />
                       </Link>
                     </li>
                   ))}
@@ -82,7 +83,7 @@ export default function Doodlopend({ titel, tekst, acties, verder }: { titel: st
           display: flex; align-items: center; justify-content: space-between; min-height: 64px; padding: 0 22px; border-radius: 16px;
           background: #FFF8F4; border: 1px solid rgba(243,106,42,0.12); color: #111; font-size: 17px; font-weight: 700; text-decoration: none;
         }
-        .doodlopend-kaart span { color: var(--primary); }
+        .doodlopend-kaart .pijl { color: var(--primary); }
         .doodlopend-kaart:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
         @media (max-width: 900px) { .doodlopend-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         @media (max-width: 640px) {

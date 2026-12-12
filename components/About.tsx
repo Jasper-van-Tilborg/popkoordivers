@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import RevealText from "@/components/RevealText";
+import Pijl from "@/components/Pijl";
 
 export default function About() {
   return (
@@ -48,7 +49,7 @@ export default function About() {
             </p>
 
             <Link href="/over-ons" className="pijl-link">
-              Meer over ons →
+              Meer over ons <Pijl />
             </Link>
           </Reveal>
         </div>

@@ -23,7 +23,7 @@ export default async function OpnamesPage() {
 
   return (
     <>
-      <Kop titel="Opnames" />
+      <Kop titel="Oefenbestanden" />
       <Sectie>
         <div className="leden-kaart leden-opnames">
           <StemTabs liedjes={perStem} start={eigenStem ?? vorige} onthoud={ONTHOUD} />

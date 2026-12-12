@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 import { naarInlog } from "@/lib/gebruikersnaam";
 import { terugNaar } from "@/lib/terugNaar";
+import Pijl from "@/components/Pijl";
 
 const Oog = ({ dicht }: { dicht: boolean }) => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -129,7 +130,7 @@ export default function LoginPage() {
           </div>
 
           <button type="submit" disabled={loading} className="login-knop">
-            {loading ? "Bezig met inloggen…" : "Inloggen →"}
+            {loading ? "Bezig met inloggen…" : <>Inloggen <Pijl /></>}
           </button>
         </form>
       </div>

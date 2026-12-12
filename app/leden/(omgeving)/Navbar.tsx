@@ -9,6 +9,7 @@ import PaginaLink from "./PaginaLink";
 import Instellingen from "./instellingen/Instellingen";
 import type { Weergave } from "./weergave";
 import { PAGINAS, knopVoor, naStart } from "./wissel";
+import Pijl from "@/components/Pijl";
 
 // Alleen wie de admin in mag krijgt een label (met een link erheen); een gewoon lid niet
 const ROL = {
@@ -89,7 +90,7 @@ const IconSlot = () => svg(22, <><rect x="4" y="10" width="16" height="11" rx="2
 // Op een telefoon: de belangrijkste pagina's in een balk onderin, de rest onder "Meer".
 const TABS = [
   { href: "/leden", label: "Overzicht", icoon: <IconHuis /> },
-  { href: "/leden/opnames", label: "Opnames", icoon: <IconPlay size={24} /> },
+  { href: "/leden/opnames", label: "Oefenbestanden", icoon: <IconPlay size={24} /> },
   { href: "/leden/choreo", label: "Choreo", icoon: <IconSparkle size={24} /> },
   { href: "/leden/fotos", label: "Foto's", icoon: <IconCamera size={24} /> },
 ];
@@ -176,7 +177,7 @@ export default function Navbar({ rol, account, weergave }: { rol: "lid" | "redac
 
           <div className="ln-rechts">
             {badge && (
-              <Link href="/admin" className="ln-rol" data-kleur={badge.kleur} title="Naar de admin">{badge.label} <span aria-hidden="true">↗</span></Link>
+              <Link href="/admin" className="ln-rol" data-kleur={badge.kleur} title="Naar de admin">{badge.label} <Pijl richting="schuin" /></Link>
             )}
             <Link href="/" className="ln-knop ln-knop--rand" title="Naar de website">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>
