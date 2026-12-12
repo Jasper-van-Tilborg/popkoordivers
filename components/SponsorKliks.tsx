@@ -15,16 +15,16 @@ import { clubNummer } from "@/lib/sponsorkliks";
 // midden één heel kleine, ver weg.
 // Ze komen in deze volgorde uit het midden: eerst de verste, als laatste de voorste.
 const winkels = [
-  { naam: "Booking.com", id: "a21be31f-37a9-457e-8494-37a82d3f263a", logo: "booking.svg", kleur: ["#2A68C2", "#003580", "#001C47"], wit: true, x: 0, y: 0, maat: 0.26, draai: 8 },
-  { naam: "AliExpress", id: "57faa0db-2600-4362-9145-20b01bef2cfa", logo: "aliexpress.svg", kleur: ["#FF6A3D", "#E62E04", "#B71C00"], wit: true, x: 0, y: -72, maat: 0.4, draai: -9 },
-  { naam: "MediaMarkt", id: "96d2ff76-fa5d-4c75-b790-a6efb43226e4", logo: "mediamarkt.svg", kleur: ["#FF4D4D", "#DF0000", "#9E0000"], wit: true, x: 62, y: 36, maat: 0.4, draai: 9 },
-  { naam: "Lidl", id: "52b981a6-1184-4420-9874-db23b4bc2516", logo: "lidl.svg", kleur: ["#2A63B5", "#0050AA", "#003A7A"], vol: true, x: -62, y: 36, maat: 0.4, draai: -9 },
-  { naam: "KLM", id: "02ad82d1-5373-446e-a8da-34076adf11eb", logo: "klm.svg", kleur: ["#4CC3F5", "#00A1DE", "#0072A3"], wit: true, x: 79, y: -137, maat: 0.74, draai: -12 },
-  { naam: "Thuisbezorgd", id: "90295004-1249-402d-8ed2-9c9e02c40b71", logo: "thuisbezorgd.png", kleur: ["#FFB14D", "#FF8000", "#DB5600"], wit: true, x: -79, y: 137, maat: 0.74, draai: 12 },
-  { naam: "About You", id: "499bed30-0e7e-4b54-a132-c899aab96a7b", logo: "aboutyou.svg", kleur: ["#4A4A4A", "#1C1C1C", "#000000"], x: -158, y: 0, maat: 0.74, draai: -12 },
-  { naam: "HEMA", id: "256be842-7def-4f94-bca7-04fec555fe2e", logo: "hema.png", kleur: ["#FF4A4A", "#E30613", "#A3000C"], vol: true, x: 158, y: 0, maat: 0.74, draai: 12 },
-  { naam: "Coolblue", id: "4bcde8d8-9869-4654-8b59-ca382474fbab", logo: "coolblue.svg", kleur: ["#4CBBF7", "#0090E3", "#0062A8"], vierkant: true, x: 79, y: 137, maat: 0.74, draai: -12 },
-  { naam: "bol.com", id: "06a18038-9ec0-4a77-bda6-01fa6285f5e1", logo: "bol.svg", kleur: ["#3535E0", "#0000A4", "#000066"], wit: true, x: -79, y: -137, maat: 0.74, draai: 12 },
+  { naam: "Booking.com", id: "a21be31f-37a9-457e-8494-37a82d3f263a", logo: "booking.svg", kleur: ["#2A68C2", "#003580", "#001C47"], wit: true, x: 6, y: -4, maat: 0.26, draai: 10 },
+  { naam: "AliExpress", id: "57faa0db-2600-4362-9145-20b01bef2cfa", logo: "aliexpress.svg", kleur: ["#FF6A3D", "#E62E04", "#B71C00"], wit: true, x: 7, y: -70, maat: 0.42, draai: -11 },
+  { naam: "MediaMarkt", id: "96d2ff76-fa5d-4c75-b790-a6efb43226e4", logo: "mediamarkt.svg", kleur: ["#FF4D4D", "#DF0000", "#9E0000"], wit: true, x: 63, y: 46, maat: 0.46, draai: 7 },
+  { naam: "Lidl", id: "52b981a6-1184-4420-9874-db23b4bc2516", logo: "lidl.svg", kleur: ["#2A63B5", "#0050AA", "#003A7A"], vol: true, x: -58, y: 31, maat: 0.38, draai: -6 },
+  { naam: "KLM", id: "02ad82d1-5373-446e-a8da-34076adf11eb", logo: "klm.svg", kleur: ["#4CC3F5", "#00A1DE", "#0072A3"], wit: true, x: 79, y: -127, maat: 0.66, draai: -5 },
+  { naam: "Thuisbezorgd", id: "90295004-1249-402d-8ed2-9c9e02c40b71", logo: "thuisbezorgd.png", kleur: ["#FFB14D", "#FF8000", "#DB5600"], wit: true, x: -97, y: 129, maat: 0.74, draai: 6 },
+  { naam: "About You", id: "499bed30-0e7e-4b54-a132-c899aab96a7b", logo: "aboutyou.svg", kleur: ["#4A4A4A", "#1C1C1C", "#000000"], x: -152, y: -27, maat: 0.7, draai: -8 },
+  { naam: "HEMA", id: "256be842-7def-4f94-bca7-04fec555fe2e", logo: "hema.png", kleur: ["#FF4A4A", "#E30613", "#A3000C"], vol: true, x: 161, y: 40, maat: 0.78, draai: 9 },
+  { naam: "Coolblue", id: "4bcde8d8-9869-4654-8b59-ca382474fbab", logo: "coolblue.svg", kleur: ["#4CBBF7", "#0090E3", "#0062A8"], vierkant: true, x: 57, y: 141, maat: 0.68, draai: -14 },
+  { naam: "bol.com", id: "06a18038-9ec0-4a77-bda6-01fa6285f5e1", logo: "bol.svg", kleur: ["#3535E0", "#0000A4", "#000066"], wit: true, x: -76, y: -150, maat: 0.8, draai: 13 },
 ];
 
 const euro = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
@@ -65,6 +65,7 @@ function Ruimte({ link }: { link: (id: string) => string }) {
         const maat = `${Number(it.dataset.maat) * ICOON * k}px`;
         it.style.width = maat;
         it.style.height = maat;
+        it.style.setProperty("--m", maat);
       }
     };
 
@@ -88,6 +89,11 @@ function Ruimte({ link }: { link: (id: string) => string }) {
         it.style.opacity = clamp(p * 5).toFixed(3);
         it.style.filter = vaag > 0.15 ? `blur(${vaag.toFixed(2)}px)` : "none";
         it.style.zIndex = String(Math.round(Number(it.dataset.maat) * 100));
+        // Het spoor ligt richting het midden (in de eigen draaiing van het icoon); onderweg langer
+        const terug = Math.atan2(-Number(it.dataset.y), -Number(it.dataset.x)) - (draai * Math.PI) / 180;
+        it.style.setProperty("--ux", Math.cos(terug).toFixed(3));
+        it.style.setProperty("--uy", Math.sin(terug).toFixed(3));
+        it.style.setProperty("--vaart", (1 - e).toFixed(3));
       });
     };
 
@@ -131,13 +137,14 @@ function Ruimte({ link }: { link: (id: string) => string }) {
       <span className="sk-bron" aria-hidden="true" />
       <ul className="sk-winkels" aria-label="Winkels die meedoen">
         {winkels.map((w) => (
-          <li key={w.id} data-x={w.x} data-y={w.y} data-maat={w.maat} data-draai={w.draai}>
+          <li key={w.id} data-x={w.x} data-y={w.y} data-maat={w.maat} data-draai={w.draai}
+            style={{ "--a": w.kleur[0], "--b": w.kleur[1], "--c": w.kleur[2] } as unknown as React.CSSProperties}>
+            {w.maat >= 0.6 && <span className="sk-spoor" aria-hidden="true"><i /><i /><i /></span>}
             <a
               href={link(w.id)}
               target="_blank"
               rel="noopener noreferrer"
               className="sk-winkel"
-              style={{ "--a": w.kleur[0], "--b": w.kleur[1], "--c": w.kleur[2] } as unknown as React.CSSProperties}
               aria-label={`${w.naam} via SponsorKliks`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -232,8 +239,22 @@ export default function SponsorKliks({ opgehaald }: { opgehaald: number | null }
           100% { opacity: 0.45; transform: translate(-50%, -50%) scale(0.9); }
         }
 
+        /* Spoor: drie vervagende kopieën achter het icoon, richting het midden */
+        .sk-spoor { position: absolute; inset: 0; pointer-events: none; }
+        .sk-spoor i {
+          --stap: calc(var(--m, 130px) * (0.195 + var(--vaart, 0) * 0.375));
+          position: absolute; inset: 0; border-radius: 24%;
+          background: linear-gradient(145deg, var(--a) 0%, var(--b) 55%, var(--c) 100%);
+          filter: blur(calc(var(--n) * 2.25px));
+          transform: translate(calc(var(--ux, 0) * var(--stap) * var(--n)), calc(var(--uy, 0) * var(--stap) * var(--n))) scale(calc(1 - var(--n) * 0.07));
+        }
+        .sk-spoor i:nth-child(1) { --n: 1; opacity: 0.42; }
+        .sk-spoor i:nth-child(2) { --n: 2; opacity: 0.21; }
+        .sk-spoor i:nth-child(3) { --n: 3; opacity: 0.09; }
+
         /* De iconen: dik, glanzend, in een verloop van de merkkleur */
         .sk-winkel {
+          z-index: 1;
           position: relative; display: flex; align-items: center; justify-content: center;
           width: 100%; height: 100%; border-radius: 24%;
           background: linear-gradient(145deg, var(--a) 0%, var(--b) 55%, var(--c) 100%);
