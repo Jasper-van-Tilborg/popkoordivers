@@ -42,7 +42,7 @@ export default async function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   const instellingen = await getInstellingen();
   return (
-    <html lang="nl" className={`${manrope.variable} ${bricolage.variable}`}>
+    <html lang="nl" data-scroll-behavior="smooth" className={`${manrope.variable} ${bricolage.variable}`}>
       <body>
         {/* Zonder JavaScript komt niets "in beeld": dan alles meteen tonen */}
         <noscript>

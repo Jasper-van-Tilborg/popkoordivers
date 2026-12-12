@@ -141,7 +141,7 @@ function LidDrawer({ lid, eigen, sluitend, onClose, onDone }: {
               opties={[
                 { value: "lid", label: "Lid", hint: "Ziet de ledenomgeving" },
                 { value: "redacteur", label: "Redacteur", hint: "Plaatst agenda, nieuws, foto's en bestanden" },
-                { value: "admin", label: "Beheerder", hint: "Alles, ook gebruikers, activiteit en sitestatus" },
+                { value: "admin", label: "Beheerder", hint: "Alles, ook gebruikers, activiteit, bezoekers en sitestatus" },
               ]}
             />
             {eigen && <p className="adm-hint">Je eigen rol kun je niet wijzigen.</p>}

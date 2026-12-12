@@ -11,11 +11,16 @@ import Reveal from "@/components/Reveal";
 import RevealText from "@/components/RevealText";
 import { useInstellingen } from "@/components/InstellingenProvider";
 import { publiekeUrl } from "@/lib/publiek";
+import Pijl from "@/components/Pijl";
 
-const infographics = [
-  { titel: "Swingend & veelstemmig", sub: "Vijf stemgroepen" },
-  { titel: "Eigenwijs", sub: "Met een Divers repertoire" },
-  { titel: "Enthousiast samen", sub: "Een hechte club" },
+const PAARS = "#7C3AED";
+
+// Het verhaal in korte stukjes, elk een eigen vlak
+const vlakken = [
+  { groot: "2008", klein: "Begonnen in Gilze, als klein ensemble van muziekliefhebbers.", kleur: PAARS },
+  { groot: "60", klein: "stemmen, verdeeld over vijf stemgroepen.", kleur: "var(--primary)" },
+  { groot: "Eigenwijs", klein: "Een Divers repertoire, swingend en veelstemmig.", kleur: "var(--primary)" },
+  { groot: "Complete show", klein: "Piano en bijpassende choreografie.", kleur: PAARS },
 ];
 
 // Foto's uit de impressies (openbare bucket); elke kaart gaat naar waar hij over gaat
@@ -59,7 +64,7 @@ export default function OverOnsPage() {
               </p>
               <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
                 <Link href="/contact#meezingen" className="hero-knop hero-knop--meezingen">
-                  Kom meezingen →
+                  Ook meezingen? <Pijl />
                 </Link>
                 <Link href="/agenda" className="hero-knop hero-knop--agenda">
                   Waar kun je ons zien
@@ -80,63 +85,43 @@ export default function OverOnsPage() {
         <section className="section-pad" style={{ position: "relative", background: "#FFFFFF", padding: "80px 24px 160px", overflow: "hidden" }}>
           <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
 
-            {/* Verhaal + cijfers */}
-            <div className="verhaal-grid" style={{ display: "grid", gridTemplateColumns: "1.15fr 1fr", gap: "64px", alignItems: "center" }}>
-              <Reveal delay={80}>
-                <h2 style={{ fontSize: "clamp(28px, 3.6vw, 44px)", fontWeight: 800, letterSpacing: "-1.5px", lineHeight: 1.15, color: "#111", margin: "0 0 20px" }}>
-                  Opgericht met passie, gegroeid met plezier
-                </h2>
-                <p style={{ fontSize: "17px", lineHeight: 1.8, color: "#555", margin: 0, maxWidth: "540px" }}>
-                  Wat begon als een klein ensemble van muziekliefhebbers groeide uit tot een koor van 60 stemmen. Met piano, live band en bijpassende choreografie zorgen we voor een complete show.
-                </p>
-              </Reveal>
-
-              <div className="cijfers-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
-                <Reveal delay={140} style={{ height: "100%" }}>
-                  <div style={{ background: "#7C3AED", borderRadius: "24px", padding: "32px 28px", display: "flex", flexDirection: "column", justifyContent: "flex-end", height: "100%", minHeight: "200px" }}>
-                    <p style={{ fontSize: "clamp(48px, 5vw, 64px)", fontWeight: 800, color: "#fff", lineHeight: 1, letterSpacing: "-3px", margin: "0 0 10px" }}>2008</p>
-                    <p style={{ fontSize: "13px", fontWeight: 600, color: "rgba(255,255,255,0.78)", margin: 0, lineHeight: 1.5 }}>Jaar van oprichting · Gilze</p>
-                  </div>
-                </Reveal>
-                <Reveal delay={200} style={{ height: "100%" }}>
-                  <div style={{ background: "var(--primary)", borderRadius: "24px", padding: "32px 28px", display: "flex", flexDirection: "column", justifyContent: "flex-end", height: "100%", minHeight: "200px" }}>
-                    <p style={{ fontSize: "clamp(48px, 5vw, 64px)", fontWeight: 800, color: "#fff", lineHeight: 1, letterSpacing: "-3px", margin: "0 0 10px" }}>60</p>
-                    <p style={{ fontSize: "13px", fontWeight: 600, color: "rgba(255,255,255,0.85)", margin: 0, lineHeight: 1.5 }}>zangers & zangeressen · 5 stemgroepen</p>
-                  </div>
-                </Reveal>
+            {/* Verhaal: korte kop en inleiding, daarna het verhaal in vlakken */}
+            <Reveal>
+              <div className="oo-kop">
+                <h2 className="oo-h2">Opgericht met passie, gegroeid met plezier</h2>
+                <p className="oo-intro">Wat begon als een klein ensemble van muziekliefhebbers groeide uit tot een koor van 60 stemmen.</p>
               </div>
-            </div>
-
-            {/* Kenmerken */}
-            <div className="kenmerken-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "32px", marginTop: "96px", paddingTop: "40px", borderTop: "1px solid var(--border)" }}>
-              {infographics.map((item, i) => (
-                <Reveal key={item.titel} delay={i * 80}>
-                  <span aria-hidden="true" style={{ display: "block", width: "28px", height: "4px", borderRadius: "4px", background: i === 1 ? "#7C3AED" : "var(--primary)", marginBottom: "18px" }} />
-                  <p style={{ fontSize: "18px", fontWeight: 800, color: "#111", letterSpacing: "0.02em", textTransform: "uppercase", lineHeight: 1.25, margin: "0 0 6px" }}>{item.titel}</p>
-                  <p style={{ fontSize: "15px", color: "#666", lineHeight: 1.6, margin: 0 }}>{item.sub}</p>
+            </Reveal>
+            <div className="oo-bento">
+              {vlakken.map((v, i) => (
+                <Reveal key={v.groot} delay={i * 80} style={{ height: "100%" }}>
+                  <div className="oo-vlak" style={{ background: v.kleur }}>
+                    <p className="oo-vlak-groot">{v.groot}</p>
+                    <p className="oo-vlak-klein">{v.klein}</p>
+                  </div>
                 </Reveal>
               ))}
             </div>
 
-            {/* Dirigent + repetities */}
-            <div className="info-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px", marginTop: "80px" }}>
-              <Reveal delay={0} style={{ height: "100%" }}>
-                <div style={{ display: "flex", alignItems: "center", gap: "24px", background: "#FFF8F4", borderRadius: "24px", padding: "24px", height: "100%", border: "1px solid rgba(243,106,42,0.12)" }}>
-                  <Image src={tomFoto} alt="Tom Mordang" sizes="112px" style={{ width: "112px", height: "112px", borderRadius: "18px", objectFit: "cover", flexShrink: 0 }} />
+            {/* Dirigent + repetitie */}
+            <div className="oo-twee">
+              <Reveal style={{ height: "100%" }}>
+                <div className="oo-kaart">
+                  <Image src={tomFoto} alt="Tom Mordang" sizes="112px" className="oo-kaart-foto" />
                   <div>
-                    <p style={{ fontSize: "11px", fontWeight: 700, color: "var(--primary)", letterSpacing: "0.08em", textTransform: "uppercase", margin: "0 0 8px" }}>Dirigent</p>
-                    <p style={{ fontSize: "22px", fontWeight: 800, color: "#111", letterSpacing: "-0.5px", margin: "0 0 6px" }}>Tom Mordang</p>
-                    <p style={{ fontSize: "14px", color: "#555", lineHeight: 1.6, margin: 0 }}>Leidt het koor met een frisse en positieve energie.</p>
+                    <p className="oo-kaart-label" style={{ color: "var(--primary)" }}>Dirigent</p>
+                    <p className="oo-kaart-titel">Tom Mordang</p>
+                    <p className="oo-kaart-tekst">Leidt het koor met een frisse en positieve energie.</p>
                   </div>
                 </div>
               </Reveal>
               <Reveal delay={100} style={{ height: "100%" }}>
-                <div style={{ display: "flex", alignItems: "center", gap: "24px", background: "#FFF8F4", borderRadius: "24px", padding: "24px", height: "100%", border: "1px solid rgba(243,106,42,0.12)" }}>
-                  <Image src={schakelFoto} alt="CCGR De Schakel" sizes="112px" style={{ width: "112px", height: "112px", borderRadius: "18px", objectFit: "cover", flexShrink: 0 }} />
+                <div className="oo-kaart">
+                  <Image src={schakelFoto} alt="CCGR De Schakel" sizes="112px" className="oo-kaart-foto" />
                   <div>
-                    <p style={{ fontSize: "11px", fontWeight: 700, color: "#7C3AED", letterSpacing: "0.08em", textTransform: "uppercase", margin: "0 0 8px" }}>Repetities</p>
-                    <p style={{ fontSize: "22px", fontWeight: 800, color: "#111", letterSpacing: "-0.5px", margin: "0 0 6px" }}>{inst.repetitie_dag} · <span style={{ whiteSpace: "nowrap" }}>{inst.repetitie_tijd}</span></p>
-                    <p style={{ fontSize: "14px", color: "#555", lineHeight: 1.6, margin: 0 }}>{inst.repetitie_locatie} — meezingen is altijd welkom.</p>
+                    <p className="oo-kaart-label" style={{ color: PAARS }}>Repetitie</p>
+                    <p className="oo-kaart-titel">{inst.repetitie_dag} · <span style={{ whiteSpace: "nowrap" }}>{inst.repetitie_tijd}</span></p>
+                    <p className="oo-kaart-tekst">{inst.repetitie_locatie} — meezingen is altijd welkom.</p>
                   </div>
                 </div>
               </Reveal>
@@ -151,18 +136,45 @@ export default function OverOnsPage() {
           </div>
 
           <style>{`
+            .oo-kop { display: grid; grid-template-columns: 1.15fr 1fr; gap: 64px; align-items: end; margin-bottom: 40px; }
+            .oo-h2 { font-size: clamp(28px, 3.6vw, 44px); font-weight: 800; letter-spacing: -1.5px; line-height: 1.15; color: #111; margin: 0; }
+            .oo-intro { font-size: 17px; line-height: 1.8; color: #555; margin: 0; padding-bottom: 6px; max-width: 540px; }
+
+            .oo-bento { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px; }
+            .oo-bento > :nth-child(1) { grid-row: span 2; }
+            .oo-bento > :nth-child(4) { grid-column: 2 / 4; }
+            .oo-vlak {
+              height: 100%; min-height: 220px; border-radius: 24px; padding: 32px 28px; color: #fff;
+              display: flex; flex-direction: column; justify-content: flex-end;
+            }
+            .oo-vlak-groot { font-size: clamp(40px, 4.6vw, 60px); font-weight: 800; line-height: 1; letter-spacing: -2.5px; margin: 0 0 12px; }
+            .oo-bento > :nth-child(1) .oo-vlak-groot { font-size: clamp(56px, 7vw, 96px); letter-spacing: -4px; }
+            .oo-vlak-klein { font-size: 15px; font-weight: 600; line-height: 1.5; margin: 0; color: rgba(255,255,255,0.88); max-width: 34ch; }
+
+            .oo-twee { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+            .oo-kaart {
+              height: 100%; display: flex; align-items: center; gap: 24px; padding: 24px 28px;
+              background: #FFF8F4; border: 1px solid rgba(243,106,42,0.12); border-radius: 24px;
+            }
+            .oo-kaart-foto { width: 112px; height: 112px; border-radius: 18px; object-fit: cover; flex-shrink: 0; }
+            .oo-kaart-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 8px; }
+            .oo-kaart-titel { font-size: 22px; font-weight: 800; color: #111; letter-spacing: -0.5px; margin: 0 0 6px; }
+            .oo-kaart-tekst { font-size: 14px; color: #555; line-height: 1.6; margin: 0; }
+
             @media (max-width: 900px) {
-              .verhaal-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
-              .info-grid { grid-template-columns: 1fr !important; }
+              .oo-kop { grid-template-columns: 1fr; gap: 16px; margin-bottom: 32px; }
+              .oo-bento { grid-template-columns: 1fr 1fr; }
+              .oo-bento > :nth-child(1) { grid-row: auto; grid-column: 1 / -1; }
+              .oo-bento > :nth-child(4) { grid-column: 1 / -1; }
+              .oo-twee { grid-template-columns: 1fr; }
             }
             @media (max-width: 640px) {
               .overons-hero-inner { padding: 130px 20px 100px !important; }
-              .kenmerken-grid { grid-template-columns: 1fr !important; gap: 28px !important; margin-top: 64px !important; }
-              .info-grid { margin-top: 56px !important; }
-            }
-            @media (max-width: 420px) {
-              .cijfers-grid { grid-template-columns: 1fr !important; }
-              .info-grid img { width: 80px !important; height: 80px !important; }
+              .oo-bento { grid-template-columns: 1fr; }
+              .oo-vlak { min-height: 160px; }
+              .oo-kaart { padding: 20px; gap: 18px; }
+              .oo-kaart-foto { width: 80px; height: 80px; }
+              .oo-kaart-titel { font-size: 19px; }
             }
           `}</style>
         </section>
@@ -217,7 +229,7 @@ export default function OverOnsPage() {
                 />
               </div>
               <Link href="/media" className="pijl-link">
-                Naar foto&apos;s &amp; video&apos;s →
+                Naar foto&apos;s &amp; video&apos;s <Pijl />
               </Link>
             </Reveal>
 
@@ -273,7 +285,7 @@ export default function OverOnsPage() {
           <div style={{ maxWidth: "760px", margin: "0 auto", textAlign: "center", position: "relative", zIndex: 1 }}>
             <Reveal>
               <RevealText
-                text="Kom een keer meezingen"
+                text="Ook een keer meezingen?"
                 style={{ fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 800, letterSpacing: "-1.5px", lineHeight: 1.15, color: "#111", margin: "0 0 20px" }}
               />
               <p
@@ -288,7 +300,7 @@ export default function OverOnsPage() {
                 Nieuwsgierig? Kom gewoon langs op {inst.repetitie_dag.toLowerCase()}avond. Geen auditie, geen verplichtingen — gewoon meezingen en kijken of het iets voor jou is.
               </p>
               <Link href="/contact#meezingen" className="btn btn--primary" style={{ fontSize: "15px", padding: "14px 28px" }}>
-                Kom meezingen →
+                Ook meezingen? <Pijl />
               </Link>
             </Reveal>
           </div>

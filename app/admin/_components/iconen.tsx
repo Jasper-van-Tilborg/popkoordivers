@@ -13,3 +13,4 @@ export const IconDans     = () => svg(<><circle cx="13" cy="4" r="2" /><path d="
 export const IconLogboek  = () => svg(<><path d="M12 8v4l3 2" /><path d="M3.05 11a9 9 0 1 1 .5 4" /><path d="M3 4v5h5" /></>);
 export const IconHartslag = () => svg(<path d="M3 12h4l2-5 4 10 2-5h6" />);
 export const IconGroep    = () => svg(<><circle cx="12" cy="7" r="3" /><circle cx="5" cy="10" r="2" /><circle cx="19" cy="10" r="2" /><path d="M7 20v-2a5 5 0 0 1 10 0v2M2 20v-1a3 3 0 0 1 4-2.8M22 20v-1a3 3 0 0 0-4-2.8" /></>);
+export const IconGrafiek  = () => svg(<><path d="M4 20h16" /><path d="M7 16v-5M12 16V6M17 16v-8" /></>);

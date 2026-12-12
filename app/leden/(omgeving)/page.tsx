@@ -5,13 +5,14 @@ import { IconCalendar, IconFolder, IconMapPin, IconNewspaper, IconSparkle, IconC
 import { Kop, Sectie } from "./Kop";
 import PaginaLink from "./PaginaLink";
 import { db, sessie } from "./data";
+import Pijl from "@/components/Pijl";
 
 const IconMuziek = ({ size = 22 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>
 );
-const Pijl = () => (
+const TegelPijl = () => (
   <span className="leden-tegel-pijl" aria-hidden="true">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+    <Pijl stil />
   </span>
 );
 
@@ -21,7 +22,7 @@ function Tegel({ href, icoon, titel, groot, children }: { href: string; icoon: R
       <span className="leden-tegel-icoon">{icoon}</span>
       <p className="leden-tegel-titel">{titel}</p>
       {children}
-      <Pijl />
+      <TegelPijl />
     </PaginaLink>
   );
 }
@@ -87,7 +88,7 @@ export default async function OverzichtPage() {
                 {volgende.locatie && <span><IconMapPin size={17} /> {volgende.locatie}</span>}
               </span>
             </span>
-            <Pijl />
+            <TegelPijl />
           </Link>
         </Sectie>
       )}
@@ -101,7 +102,7 @@ export default async function OverzichtPage() {
                 href="/leden/opnames"
                 groot
                 icoon={<IconMuziek />}
-                titel="Opnames"
+                titel="Oefenbestanden"
               >
                 {opnames.length > 0 && (
                   <ul className="leden-tegel-lijst">
@@ -144,7 +145,7 @@ export default async function OverzichtPage() {
                 <span className="leden-row__action">Bekijken</span>
               </Link>
             ))}
-            <p className="leden-kaart-voet"><Link href="/agenda" className="pijl-link">Hele agenda →</Link></p>
+            <p className="leden-kaart-voet"><Link href="/agenda" className="pijl-link">Hele agenda <Pijl /></Link></p>
           </div>
           <div className="leden-kaart" style={{ overflow: "hidden" }}>
             <h2 className="leden-kaart-titel">Nieuws</h2>
@@ -160,7 +161,7 @@ export default async function OverzichtPage() {
                 <span className="leden-row__action">Lezen</span>
               </Link>
             ))}
-            <p className="leden-kaart-voet"><Link href="/nieuws" className="pijl-link">Alle nieuws →</Link></p>
+            <p className="leden-kaart-voet"><Link href="/nieuws" className="pijl-link">Alle nieuws <Pijl /></Link></p>
           </div>
         </div>
       </Sectie>

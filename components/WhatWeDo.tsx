@@ -4,19 +4,20 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import RevealText from "@/components/RevealText";
 import { publiekeUrl } from "@/lib/publiek";
+import Pijl from "@/components/Pijl";
 
 // Echte video's en foto's van het koor (openbaar); elke kaart gaat naar de video of het album
 const media = [
   {
-    gradient: "linear-gradient(135deg, rgba(220,38,38,0.12) 0%, rgba(243,106,42,0.06) 100%)",
-    label: "YouTube",
+    soort: "video" as const,
+    label: "Video",
     href: "https://www.youtube.com/watch?v=DaHfLWFo0F8",
     foto: "https://i.ytimg.com/vi/DaHfLWFo0F8/hqdefault.jpg",
     title: "Jubileumconcert 15 jaar",
     sub: "1 en 2 april 2023",
   },
   {
-    gradient: "linear-gradient(135deg, rgba(243,106,42,0.2) 0%, #FDE8D8 100%)",
+    soort: "foto" as const,
     label: "Foto's",
     href: "/media/korenuitwisseling-molenschot-2023-11-25",
     foto: publiekeUrl("albums/96b536a2-97cc-4e72-a2a0-17bf845980cc/klein/gp-AF1QipNJm93Jx83nOYq_ip605rhVV__m-RBkc9_7zpvZ.jpg"),
@@ -24,7 +25,7 @@ const media = [
     sub: "25 november 2023",
   },
   {
-    gradient: "linear-gradient(135deg, rgba(99,102,241,0.12) 0%, rgba(243,106,42,0.06) 100%)",
+    soort: "foto" as const,
     label: "Backstage",
     href: "/media/paradiso-korendagen-2024-01-14",
     foto: publiekeUrl("albums/a58ddd47-f315-4d60-85bc-021ac431f6bc/klein/gp-AF1QipMOLQd-EM45T41mk80v8SrLwRYgF-oGfptMDzoa.jpg"),
@@ -32,6 +33,15 @@ const media = [
     sub: "Inzingen bij de Paradiso Korendagen",
   },
 ];
+
+const Camera = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z" /><circle cx="12" cy="13" r="3.5" />
+  </svg>
+);
+const Speel = ({ grootte = 13 }: { grootte?: number }) => (
+  <svg width={grootte} height={grootte} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L7.5 3.64A1 1 0 0 0 6 4.5Z" /></svg>
+);
 
 export default function WhatWeDo() {
   return (
@@ -49,49 +59,39 @@ export default function WhatWeDo() {
             />
           </div>
           <Link href="/media" className="pijl-link">
-            Naar foto&apos;s &amp; video&apos;s →
+            Naar foto&apos;s &amp; video&apos;s <Pijl />
           </Link>
         </Reveal>
 
         {/* Media grid */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "20px" }} className="sfeer-grid">
+        <div className="sfeer-grid">
           {media.map((item, i) => (
             <Reveal key={item.title} delay={i * 100}>
               <Link
                 href={item.href}
                 {...(item.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                style={{ display: "block", borderRadius: "20px", overflow: "hidden", position: "relative", aspectRatio: "4/3", background: item.gradient }}
-                className="card-hover"
+                className="sfeer-kaart card-hover"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={item.foto} alt="" loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
-                  onError={(e) => { e.currentTarget.style.display = "none"; }} />
-                <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 60%)" }} />
+                <span className={item.soort === "video" ? "sfeer-beeld sfeer-beeld--video" : "sfeer-beeld"}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={item.foto} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.display = "none"; }} />
+                </span>
+                <span className="sfeer-schaduw" aria-hidden="true" />
 
-                {/* Play/icon badge */}
-                <div style={{ position: "absolute", top: "16px", left: "16px" }}>
-                  <span
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "5px",
-                      background: "rgba(255,255,255,0.92)",
-                      borderRadius: "100px",
-                      padding: "4px 12px",
-                      fontSize: "10px",
-                      fontWeight: 700,
-                      color: "#111",
-                    }}
-                  >
-                    {item.label}
-                  </span>
-                </div>
+                <span className="sfeer-label">
+                  {item.soort === "video" ? <Speel /> : <Camera />}
+                  {item.label}
+                </span>
 
-                {/* Bottom info */}
-                <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "20px" }}>
-                  <p style={{ margin: "0 0 2px", fontSize: "15px", fontWeight: 700, color: "#fff", lineHeight: 1.3 }}>{item.title}</p>
-                  <p style={{ margin: 0, fontSize: "12px", color: "rgba(255,255,255,0.65)" }}>{item.sub}</p>
-                </div>
+                {item.soort === "video" && (
+                  <span className="sfeer-speel" aria-hidden="true"><Speel grootte={26} /></span>
+                )}
+
+                <span className="sfeer-info">
+                  <span className="sfeer-titel">{item.title}</span>
+                  <span className="sfeer-sub">{item.sub}</span>
+                </span>
+                <span className="sfeer-pijl" aria-hidden="true"><Pijl richting={item.href.startsWith("http") ? "schuin" : "rechts"} /></span>
               </Link>
             </Reveal>
           ))}
@@ -107,6 +107,65 @@ export default function WhatWeDo() {
       </div>
 
       <style>{`
+        .sfeer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .sfeer-kaart {
+          position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden;
+          background: #1a1a1a; color: #fff; text-decoration: none; isolation: isolate;
+          box-shadow: 0 1px 2px rgba(17,17,17,0.06), 0 12px 32px -12px rgba(17,17,17,0.25);
+        }
+        .sfeer-beeld { position: absolute; inset: 0; overflow: hidden; }
+        .sfeer-beeld img {
+          position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+          transition: transform 0.6s var(--ease-out);
+        }
+        /* De YouTube-afbeelding heeft zwarte balken boven en onder: zo ver inzoomen dat ze buiten beeld
+           vallen, en iets omhoog schuiven omdat de bovenkant van de video zelf ook bijna zwart is */
+        .sfeer-beeld--video img {
+          inset: auto; left: 50%; top: 50%; height: 155%; width: auto; max-width: none; object-fit: fill;
+          transform: translate(-50%, -54%);
+        }
+        @media (hover: hover) {
+          .sfeer-kaart:hover .sfeer-beeld img { transform: scale(1.04); }
+          .sfeer-kaart:hover .sfeer-beeld--video img { transform: translate(-50%, -54%) scale(1.04); }
+          .sfeer-kaart:hover .sfeer-pijl { background: #fff; color: #111; }
+          .sfeer-kaart:hover .sfeer-speel { transform: translate(-50%, -50%) scale(1.06); }
+        }
+        .sfeer-schaduw {
+          position: absolute; inset: 0; pointer-events: none;
+          background: linear-gradient(to top, rgba(17,17,17,0.88) 0%, rgba(17,17,17,0.45) 32%, rgba(17,17,17,0) 62%);
+        }
+        .sfeer-label {
+          position: absolute; top: 16px; left: 16px; z-index: 1;
+          display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px 7px 10px; border-radius: 999px;
+          font-size: 12px; font-weight: 700; letter-spacing: 0.2px; color: #fff;
+          background: rgba(17,17,17,0.42); border: 1px solid rgba(255,255,255,0.22);
+          backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
+        }
+        .sfeer-speel {
+          position: absolute; left: 50%; top: 44%; z-index: 1; width: 64px; height: 64px; border-radius: 50%;
+          display: flex; align-items: center; justify-content: center;
+          background: #fff; color: var(--primary);
+          box-shadow: 0 0 0 8px rgba(255,255,255,0.25), 0 12px 30px rgba(0,0,0,0.35);
+          transform: translate(-50%, -50%); transition: transform 0.3s var(--ease-out);
+        }
+        .sfeer-info {
+          position: absolute; left: 0; right: 64px; bottom: 0; z-index: 1; padding: 22px 24px;
+          display: flex; flex-direction: column; gap: 4px;
+        }
+        .sfeer-titel { font-size: 19px; font-weight: 800; letter-spacing: -0.4px; line-height: 1.2; text-shadow: 0 1px 12px rgba(0,0,0,0.3); }
+        .sfeer-sub { font-size: 13.5px; line-height: 1.4; color: rgba(255,255,255,0.82); }
+        .sfeer-pijl {
+          position: absolute; right: 20px; bottom: 22px; z-index: 1; width: 40px; height: 40px; border-radius: 50%;
+          display: flex; align-items: center; justify-content: center; font-size: 17px; color: #fff;
+          background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3);
+          backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+          transition: background-color 0.25s, color 0.25s;
+        }
+        .sfeer-kaart:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
+        @media (prefers-reduced-motion: reduce) {
+          .sfeer-beeld img, .sfeer-speel { transition: none; }
+        }
+
         @media (max-width: 640px) {
           .sfeer-section {
             padding: 60px 16px 100px !important;

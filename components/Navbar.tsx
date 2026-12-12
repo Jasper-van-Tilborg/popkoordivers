@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSocials } from "@/components/InstellingenProvider";
+import Pijl from "@/components/Pijl";
 
 const links = [
   { label: "Home",     href: "/" },
@@ -97,8 +98,8 @@ export default function Navbar() {
           </ul>
 
           {/* Desktop CTA */}
-          <Link href="/contact#meezingen" className="nav-cta" data-vol={ctaVol || undefined}>
-            Kom meezingen →
+          <Link href="/leden" className="nav-cta" data-vol={ctaVol || undefined}>
+            Login voor leden <Pijl />
           </Link>
 
           {/* Hamburger: de drie streepjes draaien naar een kruisje */}
@@ -144,12 +145,12 @@ export default function Navbar() {
           ))}
 
           <Link
-            href="/contact#meezingen"
+            href="/leden"
             onClick={() => setOpen(false)}
             className="mobile-menu__link mobile-menu__cta"
             style={{ animationDelay: `${links.length * 35}ms` }}
           >
-            Kom meezingen →
+            Login voor leden <Pijl />
           </Link>
 
           <div style={{ display: "flex", justifyContent: "center", gap: "12px", marginTop: "24px" }}>
@@ -176,7 +177,7 @@ export default function Navbar() {
         /* Desktop links: wit boven de foto, grijs na scrollen */
         .nav-link {
           position: relative; padding-bottom: 6px;
-          font-size: 14px; font-weight: 500; text-decoration: none;
+          font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap;
           color: rgba(255,255,255,0.85); transition: color 0.15s;
         }
         .site-header[data-scrolled] .nav-link { color: #444; }
@@ -192,7 +193,7 @@ export default function Navbar() {
         .nav-link--active::after { width: 100%; }
 
         .nav-cta {
-          align-items: center; gap: 6px; flex-shrink: 0;
+          align-items: center; gap: 6px; flex-shrink: 0; white-space: nowrap;
           font-size: 13px; font-weight: 600; color: #fff; text-decoration: none;
           padding: 9px 22px; border-radius: 35px;
           background: rgba(255,255,255,0.15); border: 1.5px solid rgba(255,255,255,0.5);
@@ -223,6 +224,12 @@ export default function Navbar() {
         .nav-cta      { display: inline-flex; }
         .nav-hamburger { display: none !important; }
 
+        /* Smalle desktop: links iets dichter op elkaar zodat alles op één regel past */
+        @media (min-width: 768px) and (max-width: 920px) {
+          .nav-desktop { gap: 18px !important; }
+          .nav-cta     { padding: 9px 16px; }
+        }
+
         /* Mobile: hamburger zichtbaar, desktop nav verborgen */
         @media (max-width: 767px) {
           .nav-desktop   { display: none !important; }
@@ -239,9 +246,12 @@ export default function Navbar() {
           backdrop-filter: blur(16px);
           -webkit-backdrop-filter: blur(16px);
           padding-top: 96px;
-          transform: translateY(-100%);
+          /* Dicht wegknippen i.p.v. omhoog schuiven: met translateY(-100%) staat het menu
+             boven de pagina, en dan denkt Next bij navigeren dat de nieuwe pagina niet
+             in beeld is en scrollt hij er via scrollIntoView() naar toe (soms naar onderen). */
+          clip-path: inset(0 0 100% 0);
           opacity: 0;
-          transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+          transition: clip-path 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
           pointer-events: none;
           display: none;
         }
@@ -249,7 +259,7 @@ export default function Navbar() {
           .mobile-menu { display: block; }
         }
         .mobile-menu--open {
-          transform: translateY(0);
+          clip-path: inset(0 0 0 0);
           opacity: 1;
           pointer-events: auto;
         }
@@ -288,7 +298,7 @@ export default function Navbar() {
           transition: width 0.25s var(--ease-out);
         }
         .mobile-menu__cta {
-          margin-top: 16px; padding: 14px 16px; justify-content: center;
+          margin-top: 16px; padding: 14px 16px; justify-content: center; gap: 8px;
           background: var(--primary); color: #fff; border-radius: 35px; border-bottom: none;
           font-weight: 700; text-align: center;
         }

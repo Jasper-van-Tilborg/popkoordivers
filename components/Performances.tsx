@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import RevealText from "@/components/RevealText";
+import Pijl from "@/components/Pijl";
 
 interface AgendaEvent {
   id: number;
@@ -31,7 +32,7 @@ export default function Performances({ events }: Props) {
             style={{ fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 800, letterSpacing: "-1.5px", lineHeight: 1.15, color: "#111", margin: 0 }}
           />
           <Link href="/agenda" className="pijl-link">
-            Alle data op Agenda →
+            Alle data op Agenda <Pijl />
           </Link>
         </Reveal>
 

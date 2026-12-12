@@ -6,13 +6,30 @@ import { usePathname, useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { IconCalendar, IconNewspaper, IconUsers, IconEye, IconCamera } from "@/components/icons";
 import { CURVE, DUUR, knopVoor, naStart, schuifNaar } from "./paginaWissel";
-import { IconHome, IconPost, IconStukken, IconMicro, IconDans, IconLogboek, IconHartslag, IconGroep } from "./iconen";
+import { IconHome, IconPost, IconStukken, IconMicro, IconDans, IconLogboek, IconHartslag, IconGroep, IconGrafiek } from "./iconen";
 
 const IconGlobe = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>
 );
 
 type Item = { label: string; href: string; icon: ReactNode };
+
+// "Bekijken" opent de pagina die hoort bij waar je in de admin bent
+const LEDEN_BIJ: [string, string][] = [
+  ["/admin/bestanden/opnames", "/leden/opnames"],
+  ["/admin/bestanden/choreo", "/leden/choreo"],
+  ["/admin/bestanden/nieuwsbrieven", "/leden/nieuwsbrieven"],
+  ["/admin/bestanden/alv", "/leden/nieuwsbrieven"],
+  ["/admin/albums", "/leden/fotos"],
+  ["/admin/organisatie", "/leden/wie-is-wie"],
+];
+const WEBSITE_BIJ: [string, string][] = [
+  ["/admin/agenda", "/agenda"],
+  ["/admin/nieuws", "/nieuws"],
+  ["/admin/albums", "/media"],
+];
+const bijbehorend = (lijst: [string, string][], pad: string, anders: string) =>
+  lijst.find(([admin]) => pad === admin || pad.startsWith(admin + "/"))?.[1] ?? anders;
 const groepen: { kop: string | null; alleenAdmin?: boolean; items: Item[] }[] = [
   { kop: null, items: [{ label: "Overzicht", href: "/admin", icon: <IconHome /> }] },
   { kop: "Website", items: [
@@ -20,7 +37,7 @@ const groepen: { kop: string | null; alleenAdmin?: boolean; items: Item[] }[] = 
     { label: "Nieuws", href: "/admin/nieuws", icon: <IconNewspaper size={19} /> },
   ] },
   { kop: "Ledenomgeving", items: [
-    { label: "Opnames",       href: "/admin/bestanden/opnames",       icon: <IconMicro /> },
+    { label: "Oefenbestanden", href: "/admin/bestanden/opnames",       icon: <IconMicro /> },
     { label: "Choreografie",  href: "/admin/bestanden/choreo",        icon: <IconDans /> },
     { label: "Nieuwsbrieven", href: "/admin/bestanden/nieuwsbrieven", icon: <IconPost /> },
     { label: "ALV-stukken",   href: "/admin/bestanden/alv",           icon: <IconStukken /> },
@@ -30,6 +47,7 @@ const groepen: { kop: string | null; alleenAdmin?: boolean; items: Item[] }[] = 
   { kop: "Beheer", alleenAdmin: true, items: [
     { label: "Gebruikers", href: "/admin/gebruikers", icon: <IconUsers size={19} /> },
     { label: "Activiteit", href: "/admin/activiteit", icon: <IconLogboek /> },
+    { label: "Bezoekers",  href: "/admin/bezoekers",  icon: <IconGrafiek /> },
     { label: "Sitestatus", href: "/admin/sitestatus", icon: <IconHartslag /> },
   ] },
 ];
@@ -178,8 +196,8 @@ export default function Sidebar({ naam, email, rol }: { naam: string | null; ema
           ))}
         </nav>
         <div className="adm-side-foot">
-          <a href="/" target="_blank" rel="noopener"><IconGlobe /> Website bekijken</a>
-          <Link href="/leden" onClick={() => setOpen(false)}><IconEye size={16} /> Ledenomgeving bekijken</Link>
+          <a href={bijbehorend(WEBSITE_BIJ, pathname, "/")} target="_blank" rel="noopener"><IconGlobe /> Website bekijken</a>
+          <Link href={bijbehorend(LEDEN_BIJ, pathname, "/leden")} onClick={() => setOpen(false)}><IconEye size={16} /> Ledenomgeving bekijken</Link>
           <div className="adm-account">
             <span className="adm-avatar" aria-hidden="true">{initialen(naam ?? email)}</span>
             <div>

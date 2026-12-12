@@ -1,7 +1,7 @@
 // De onderdelen van de ledenomgeving die uit Bestanden komen. Elk heeft een
 // eigen pagina in de admin (/admin/bestanden/<id>) en een eigen knop in de zijbalk.
 export const CATEGORIEEN = [
-  { id: "opnames",       label: "Opnames",       enkel: "opname",      uitleg: "Oefenbestanden per stemgroep." },
+  { id: "opnames",       label: "Oefenbestanden", enkel: "oefenbestand",      uitleg: "Oefenbestanden per stemgroep." },
   { id: "choreo",        label: "Choreografie",  enkel: "choreografie", uitleg: "Bewegingen en opstellingen bij de liedjes." },
   { id: "nieuwsbrieven", label: "Nieuwsbrieven", enkel: "nieuwsbrief", uitleg: "Nieuwsbrieven voor de leden." },
   { id: "alv",           label: "ALV-stukken",   enkel: "ALV-stuk",    uitleg: "Agenda, notulen en jaarstukken van de algemene ledenvergadering." },

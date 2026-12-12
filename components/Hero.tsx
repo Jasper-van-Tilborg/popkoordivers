@@ -6,6 +6,7 @@ import heroFoto from "@/public/herosection_image.jpg";
 import Reveal from "@/components/Reveal";
 import RevealText from "@/components/RevealText";
 import { useSocials } from "@/components/InstellingenProvider";
+import Pijl from "@/components/Pijl";
 
 export default function Hero() {
   const socials = useSocials(18);
@@ -82,7 +83,7 @@ export default function Hero() {
               {/* CTAs */}
               <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", justifyContent: "center" }}>
                 <Link href="/contact#meezingen" className="hero-knop hero-knop--meezingen">
-                  Kom meezingen →
+                  Ook meezingen? <Pijl />
                 </Link>
                 <Link href="/agenda" className="hero-knop hero-knop--agenda">
                   Waar kun je ons zien

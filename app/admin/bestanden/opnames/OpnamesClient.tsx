@@ -56,7 +56,7 @@ export default function OpnamesClient({ opnames, loadError, startNieuw }: {
     >
       <header className="adm-head">
         <div>
-          <h1>Opnames</h1>
+          <h1>Oefenbestanden</h1>
           <p className="adm-sub">{liedjes.filter((l) => l.nummer).length} liedjes, {opnames.length} opnames</p>
         </div>
         <button className="adm-btn adm-btn--primary" onClick={() => setNieuw({ bestanden: [] })}><IconPlus /> Nieuw lied</button>
