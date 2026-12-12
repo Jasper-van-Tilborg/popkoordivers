@@ -1,11 +1,13 @@
 // Waar iemand heen kan als een pagina niet bestaat: de hoofdknop past bij het adres
 // waar hij vandaan kwam (een oud nieuwsbericht → alle nieuws), de rest is een vaste rij.
 
+import { NIEUWS_OPENBAAR } from "@/lib/zichtbaar";
+
 export interface Uitweg { href: string; label: string }
 
 const SITE: (Uitweg & { kort: string })[] = [
   { href: "/agenda", label: "Naar de agenda", kort: "Agenda" },
-  { href: "/nieuws", label: "Naar alle nieuws", kort: "Nieuws" },
+  ...(NIEUWS_OPENBAAR ? [{ href: "/nieuws", label: "Naar alle nieuws", kort: "Nieuws" }] : []),
   { href: "/media", label: "Naar Impressies", kort: "Impressies" },
   { href: "/contact", label: "Naar contact", kort: "Contact" },
   { href: "/", label: "Naar de homepage", kort: "Home" },

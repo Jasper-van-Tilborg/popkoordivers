@@ -373,9 +373,9 @@ export default function ContactPage() {
         >
           <div style={{ maxWidth: "700px", margin: "0 auto", position: "relative", zIndex: 1 }}>
             <Reveal style={{ textAlign: "center", marginBottom: "48px" }}>
-              <RevealText text="Boek ons voor jullie evenement of feest" style={{ fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 800, letterSpacing: "-1.5px", lineHeight: 1.15, color: "#111", margin: "0 0 14px" }} />
+              <RevealText text="Aanvraag optreden op jullie evenement of feest" style={{ fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 800, letterSpacing: "-1.5px", lineHeight: 1.15, color: "#111", margin: "0 0 14px" }} />
               <p style={{ fontSize: "16px", color: "#555", margin: 0, lineHeight: 1.75, maxWidth: "520px", marginLeft: "auto", marginRight: "auto" }}>
-                Voor feesten, jubilea, festivals of een intieme setting — wij zingen. Vraag een vrijblijvende offerte aan via het formulier hieronder.
+                Voor feesten, jubilea, festivals of een intieme setting — wij zingen. Vraag vrijblijvend informatie aan via het formulier hieronder.
               </p>
             </Reveal>
 

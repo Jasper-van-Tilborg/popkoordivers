@@ -5,12 +5,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSocials } from "@/components/InstellingenProvider";
 import Pijl from "@/components/Pijl";
+import { NIEUWS_OPENBAAR } from "@/lib/zichtbaar";
 
 const links = [
   { label: "Home",     href: "/" },
   { label: "Over ons", href: "/over-ons" },
   { label: "Agenda",   href: "/agenda" },
-  { label: "Nieuws",   href: "/nieuws" },
+  ...(NIEUWS_OPENBAAR ? [{ label: "Nieuws", href: "/nieuws" }] : []),
   { label: "Impressies", href: "/media" },
   { label: "Contact",  href: "/contact" },
 ];

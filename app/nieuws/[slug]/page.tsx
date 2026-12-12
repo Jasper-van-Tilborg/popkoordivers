@@ -7,6 +7,8 @@ import Reveal from "@/components/Reveal";
 import DetailKop from "@/components/DetailKop";
 import { IconCalendar, IconNewspaper } from "@/components/icons";
 import { createClient } from "@/lib/supabase/server";
+import { huidigeSessie } from "@/lib/auth";
+import { NIEUWS_OPENBAAR } from "@/lib/zichtbaar";
 import YoutubeVideo from "./YoutubeVideo";
 import Pijl from "@/components/Pijl";
 
@@ -47,7 +49,9 @@ function Alinea({ tekst }: { tekst: string }) {
 export default async function NieuwsDetailPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ van?: string }> }) {
   const [{ slug }, { van }] = await Promise.all([params, searchParams]);
   // Vanaf de ledenhome terug naar de ledenhome
-  const terug = van === "leden" ? { href: "/leden", label: "Terug naar overzicht" } : { href: "/nieuws", label: "Terug naar nieuws" };
+  // Zolang nieuws niet openbaar is, alleen voor ingelogde leden
+  if (!NIEUWS_OPENBAAR && !(await huidigeSessie())) notFound();
+  const terug = van === "leden" || !NIEUWS_OPENBAAR ? { href: "/leden", label: "Terug naar overzicht" } : { href: "/nieuws", label: "Terug naar nieuws" };
   const supabase = await createClient();
   const [{ data: bericht }, { data: anderen }] = await Promise.all([
     supabase.from("berichten").select("*").eq("slug", slug).eq("gepubliceerd", true).single(),
