@@ -88,9 +88,10 @@ const IconTandwiel = ({ size = 22 }: { size?: number }) => svg(size, <><circle c
 const IconSlot = () => svg(22, <><rect x="4" y="10" width="16" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></>);
 
 // Op een telefoon: de belangrijkste pagina's in een balk onderin, de rest onder "Meer".
+// Kort, zodat elk label in zijn vak past ("Oefenbestanden" liep op een iPhone tegen "Overzicht" aan).
 const TABS = [
   { href: "/leden", label: "Overzicht", icoon: <IconHuis /> },
-  { href: "/leden/opnames", label: "Oefenbestanden", icoon: <IconPlay size={24} /> },
+  { href: "/leden/opnames", label: "Oefenen", icoon: <IconPlay size={24} /> },
   { href: "/leden/choreo", label: "Choreo", icoon: <IconSparkle size={24} /> },
   { href: "/leden/fotos", label: "Foto's", icoon: <IconCamera size={24} /> },
 ];
