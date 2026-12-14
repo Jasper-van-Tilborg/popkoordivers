@@ -1,12 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const TEMPO = [0.75, 1, 1.25];
 // Het gekozen tempo blijft staan voor het volgende nummer (alleen in deze browser)
 const TEMPO_SLEUTEL = "speler-tempo";
 function bewaardTempo() {
   try { const t = Number(localStorage.getItem(TEMPO_SLEUTEL)); return TEMPO.includes(t) ? t : 1; } catch { return 1; }
+}
+
+// Geluid of beeld echt stoppen en het bestand loslaten. Alleen weghalen uit de pagina
+// is niet genoeg: dan bleef het soms doorspelen, ook op een andere pagina.
+function stopMedia(el: HTMLMediaElement) {
+  el.pause();
+  el.removeAttribute("src");
+  el.load();
 }
 
 const tijd = (s: number) => {
@@ -41,6 +49,17 @@ export default function Speler({ kop, details, url, video, onSluit, onGeenBeeld,
   const [duur, setDuur] = useState(0);
   // De speler bestaat alleen in de browser (na een klik), dus meteen uit de opslag lezen kan
   const [tempo, setTempo] = useState(bewaardTempo);
+
+  // Verdwijnt de speler (kruisje, buiten het venster klikken, andere pagina), dan stopt het geluid
+  const audioRef = useCallback((el: HTMLAudioElement | null) => {
+    audio.current = el;
+    if (!el) return;
+    return () => { audio.current = null; stopMedia(el); };
+  }, []);
+  const videoRef = useCallback((el: HTMLVideoElement | null) => {
+    if (!el) return;
+    return () => stopMedia(el);
+  }, []);
 
   const a = () => audio.current!;
   const spring = (sec: number) => { a().currentTime = Math.min(Math.max(a().currentTime + sec, 0), duur || 0); };
@@ -81,7 +100,7 @@ export default function Speler({ kop, details, url, video, onSluit, onGeenBeeld,
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" /></svg>
             </button>
           )}
-          <button type="button" className="speler-sluit" onClick={onSluit} aria-label="Sluiten">
+          <button type="button" className="speler-sluit" onClick={() => { audio.current?.pause(); onSluit(); }} aria-label="Sluiten">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
           </button>
         </div>
@@ -92,6 +111,7 @@ export default function Speler({ kop, details, url, video, onSluit, onGeenBeeld,
           {/* Pas tonen en afspelen als vaststaat dat er beeld in zit */}
           {url && (
             <video
+              ref={videoRef}
               src={url}
               controls
               playsInline
@@ -109,7 +129,7 @@ export default function Speler({ kop, details, url, video, onSluit, onGeenBeeld,
       ) : (
         <div className="speler-body" aria-busy={!url}>
           {url && <audio
-            ref={audio}
+            ref={audioRef}
             src={url}
             autoPlay
             onPlay={() => setSpeelt(true)}
