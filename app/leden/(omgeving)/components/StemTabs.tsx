@@ -311,7 +311,11 @@ export default function StemTabs({ liedjes, tabs: tabbladen = stemgroepen, wat =
         data-video={toontBeeld ? "" : undefined}
         data-document={leest ? "" : undefined}
         aria-label={(speelt ?? leest)?.lied.titel}
-        onClose={() => { setSpeelt(null); setLeest(null); }}
+        onClose={(e) => {
+          // Meteen stil, ook als het weghalen van de speler even duurt
+          e.currentTarget.querySelectorAll("audio, video").forEach((m) => (m as HTMLMediaElement).pause());
+          setSpeelt(null); setLeest(null);
+        }}
         onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}
       >
         {speelt && (

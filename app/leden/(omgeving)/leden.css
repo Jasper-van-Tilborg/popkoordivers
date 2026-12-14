@@ -11,6 +11,8 @@
   max-width: 1248px; margin: 0 auto; padding: 0 24px; height: 76px;
   display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "logo links rechts"; align-items: center; gap: 20px;
 }
+/* Met een rolknop (Redacteur, Beheerder) past de regel niet in 1200px: dan mag de balk breder */
+.ln-balk:has(.ln-rol) { max-width: 1368px; }
 .ln-logo { grid-area: logo; text-decoration: none; line-height: 1.3; border-radius: 8px; }
 .ln-logo-naam { display: block; font-size: 18px; font-weight: 800; color: #111; letter-spacing: -0.02em; }
 .ln-logo-naam span { color: var(--primary); }
@@ -18,7 +20,7 @@
 .ln-logo:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
 
 .ln-links {
-  grid-area: links; justify-self: center; position: relative; display: flex; gap: 2px;
+  grid-area: links; justify-self: center; position: relative; display: flex; gap: 2px; min-width: 0; max-width: 100%;
   overflow-x: auto; scrollbar-width: none; padding: 4px;
 }
 .ln-links::-webkit-scrollbar { display: none; }
