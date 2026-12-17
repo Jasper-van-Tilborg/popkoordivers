@@ -4,7 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { bucketGebruikGecachet } from "@/lib/r2";
 import { IconCalendar, IconNewspaper, IconCamera, IconFolder } from "@/components/icons";
 import { version as nextVersie } from "next/package.json";
-import { NL, Zin, geleden } from "../_components/activiteit";
+import { NL, Zin, geleden, voegSamen } from "../_components/activiteit";
 import { DB_MAX, Meter, OMGEVING, R2_MAX, keepaliveOk as isKeepaliveOk, mb, type Status } from "../_components/status";
 
 // Het overzicht voor een beheerder: hoe de site ervoor staat, wie er bij kan en wat er gebeurde.
@@ -22,13 +22,16 @@ export default async function Beheer({ nu }: { nu: Date }) {
     supabase.from("albums").select("id", { count: "exact", head: true }),
     supabase.from("fotos").select("id", { count: "exact", head: true }),
     supabase.from("bestanden").select("id", { count: "exact", head: true }),
-    supabase.from("activiteit").select("id, wanneer, wie_naam, actie, soort, item_id, item_naam").order("id", { ascending: false }).limit(8),
+    supabase.from("activiteit").select("id, wanneer, wie, wie_naam, actie, soort, item_id, item_naam").order("id", { ascending: false }).limit(500),
     supabase.rpc("sitestatus"),
     bucketGebruikGecachet("openbaar").catch(() => null),
     bucketGebruikGecachet("prive").catch(() => null),
     createAdminClient().auth.admin.listUsers({ perPage: 1000 }),
     supabase.from("profiles").select("id, naam, rol"),
   ]);
+
+  // Ruim ophalen en samenvoegen, zodat één lange reeks niet het hele blok vult
+  const laatste = voegSamen(activiteit.data ?? []).slice(0, 8);
 
   const s = (status.data ?? null) as Status;
   const keepaliveOk = isKeepaliveOk(s, nu);
@@ -135,11 +138,11 @@ export default async function Beheer({ nu }: { nu: Date }) {
         <div>
           <section className="adm-blok">
             <div className="adm-blok-kop"><h2>Activiteit</h2><Link href="/admin/activiteit">Alle activiteit</Link></div>
-            {!activiteit.data?.length ? (
+            {!laatste.length ? (
               <p className="adm-blok-leeg">Nog niets gebeurd. Wijzigingen in de admin verschijnen hier.</p>
             ) : (
               <ul className="adm-activiteit">
-                {activiteit.data.map((a) => (
+                {laatste.map((a) => (
                   <li key={a.id}>
                     <span><Zin a={a} /></span>
                     <time dateTime={a.wanneer}>{geleden(a.wanneer, nu)}</time>

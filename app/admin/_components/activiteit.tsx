@@ -5,6 +5,7 @@ import Link from "next/link";
 export interface ActiviteitRegel {
   id: number;
   wanneer: string;
+  wie: string | null;
   wie_naam: string | null;
   actie: string;
   soort: string;
@@ -13,6 +14,23 @@ export interface ActiviteitRegel {
 }
 
 export const NL = "Europe/Amsterdam";
+
+export const dagVan = (d: Date) => d.toLocaleDateString("en-CA", { timeZone: NL });
+
+// Doet iemand op één dag vaker hetzelfde met hetzelfde (tachtig foto's uit een album
+// verbergen), dan is dat één regel met het aantal erbij. De regels komen binnen van
+// nieuw naar oud; de samengevoegde regel staat op de plek en tijd van de laatste keer.
+export type SamengevoegdeRegel = ActiviteitRegel & { keer: number };
+export function voegSamen(regels: ActiviteitRegel[]): SamengevoegdeRegel[] {
+  const per = new Map<string, SamengevoegdeRegel>();
+  for (const r of regels) {
+    const sleutel = JSON.stringify([dagVan(new Date(r.wanneer)), r.wie ?? r.wie_naam, r.soort, r.item_id, r.item_naam, r.actie]);
+    const eerder = per.get(sleutel);
+    if (eerder) eerder.keer++;
+    else per.set(sleutel, { ...r, keer: 1 });
+  }
+  return [...per.values()];
+}
 
 export function geleden(iso: string, nu: Date) {
   const s = (nu.getTime() - new Date(iso).getTime()) / 1000;
@@ -42,14 +60,15 @@ const soortNaam: Record<string, string> = {
   optreden: "het optreden", bericht: "het bericht", album: "het album", video: "de video", bestand: "het bestand", lid: "het account van",
 };
 
-export function Zin({ a }: { a: ActiviteitRegel }) {
+export function Zin({ a }: { a: SamengevoegdeRegel }) {
   const href = linkVoor(a.soort, a.item_id);
   const naam = a.item_naam ? (href ? <Link href={href}>{`"${a.item_naam}"`}</Link> : `"${a.item_naam}"`) : null;
   const wie = <strong>{a.wie_naam ?? "Iemand"}</strong>;
-  if (a.soort === "instellingen") return <>{wie} heeft de website-instellingen {a.actie}.</>;
-  if (a.soort === "groep") return <>{wie} heeft {naam} {a.actie}.</>;
-  if (a.soort === "foto") return <>{wie} heeft een foto uit {naam} {a.actie}.</>;
-  if (a.soort === "album" && a.actie.endsWith("toegevoegd")) return <>{wie} heeft {a.actie.replace(/ toegevoegd$/, "")} toegevoegd aan {naam}.</>;
-  if (a.actie === "nieuw wachtwoord") return <>{wie} heeft een nieuw wachtwoord ingesteld voor {naam}.</>;
-  return <>{wie} heeft {soortNaam[a.soort] ?? a.soort} {naam} {a.actie}.</>;
+  const keer = a.keer > 1 ? `${a.keer} keer ` : "";
+  if (a.soort === "instellingen") return <>{wie} heeft de website-instellingen {keer}{a.actie}.</>;
+  if (a.soort === "groep") return <>{wie} heeft {naam} {keer}{a.actie}.</>;
+  if (a.soort === "foto") return <>{wie} heeft {keer}een foto uit {naam} {a.actie}.</>;
+  if (a.soort === "album" && a.actie.endsWith("toegevoegd")) return <>{wie} heeft {keer}{a.actie.replace(/ toegevoegd$/, "")} toegevoegd aan {naam}.</>;
+  if (a.actie === "nieuw wachtwoord") return <>{wie} heeft {keer}een nieuw wachtwoord ingesteld voor {naam}.</>;
+  return <>{wie} heeft {soortNaam[a.soort] ?? a.soort} {naam} {keer}{a.actie}.</>;
 }

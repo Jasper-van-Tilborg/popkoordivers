@@ -1,10 +1,11 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { huidigeSessie } from "@/lib/auth";
-import { NL, Zin, type ActiviteitRegel } from "../_components/activiteit";
+import { NL, Zin, dagVan, voegSamen } from "../_components/activiteit";
+import Paginas from "../_components/Paginas";
 import Filters from "./Filters";
 
 const PER_PAGINA = 50;
+const PER_KEER = 1000;   // meer geeft Supabase niet in één keer
 
 const FILTERS = [
   { id: "",          label: "Alles",          soorten: null },
@@ -16,32 +17,45 @@ const FILTERS = [
 ];
 
 const dagTitel = (iso: string, nu: Date) => {
-  const dag = (d: Date) => d.toLocaleDateString("en-CA", { timeZone: NL });
   const gisteren = new Date(nu.getTime() - 864e5);
-  if (dag(new Date(iso)) === dag(nu)) return "Vandaag";
-  if (dag(new Date(iso)) === dag(gisteren)) return "Gisteren";
+  if (dagVan(new Date(iso)) === dagVan(nu)) return "Vandaag";
+  if (dagVan(new Date(iso)) === dagVan(gisteren)) return "Gisteren";
   const t = new Date(iso).toLocaleDateString("nl-NL", { timeZone: NL, weekday: "long", day: "numeric", month: "long", year: "numeric" });
   return t.charAt(0).toUpperCase() + t.slice(1);
 };
 
-export default async function ActiviteitPage({ searchParams }: { searchParams: Promise<{ soort?: string; wie?: string; voor?: string }> }) {
-  const { soort = "", wie = "", voor } = await searchParams;
+export default async function ActiviteitPage({ searchParams }: { searchParams: Promise<{ soort?: string; wie?: string; pagina?: string }> }) {
+  const { soort = "", wie = "", pagina: gevraagd } = await searchParams;
+  const pagina = Math.max(1, Math.floor(Number(gevraagd)) || 1);
   const ik = await huidigeSessie();
   if (ik?.rol !== "admin") redirect("/admin");
   const { supabase } = ik;
 
   const filter = FILTERS.find((f) => f.id === soort) ?? FILTERS[0];
-  let q = supabase.from("activiteit").select("id, wanneer, wie, wie_naam, actie, soort, item_id, item_naam").order("id", { ascending: false }).limit(PER_PAGINA + 1);
-  if (filter.soorten) q = q.in("soort", filter.soorten);
-  if (wie) q = q.eq("wie", wie);
-  if (voor) q = q.lt("id", Number(voor));
-  const [{ data }, { data: mensen }] = await Promise.all([
-    q,
+  const lees = (vanaf: number) => {
+    let q = supabase.from("activiteit").select("id, wanneer, wie, wie_naam, actie, soort, item_id, item_naam", { count: "exact" }).order("id", { ascending: false }).range(vanaf, vanaf + PER_KEER - 1);
+    if (filter.soorten) q = q.in("soort", filter.soorten);
+    if (wie) q = q.eq("wie", wie);
+    return q;
+  };
+  const [{ data, count }, { data: mensen }] = await Promise.all([
+    lees(0),
     supabase.from("activiteit").select("wie, wie_naam").order("id", { ascending: false }).limit(500),
   ]);
 
-  const regels = (data ?? []).slice(0, PER_PAGINA) as (ActiviteitRegel & { wie: string | null })[];
-  const meer = (data ?? []).length > PER_PAGINA;
+  // Eerst alles samenvoegen en dan pas in pagina's delen: anders valt een reeks op
+  // de grens van twee pagina's uit elkaar en is de ene pagina veel korter dan de andere.
+  const rest = await Promise.all(Array.from({ length: Math.ceil((count ?? 0) / PER_KEER) - 1 }, (_, i) => lees((i + 1) * PER_KEER)));
+  const alle = voegSamen([data ?? [], ...rest.map((r) => r.data ?? [])].flat());
+  const totaal = Math.ceil(alle.length / PER_PAGINA);
+
+  // De eerste pagina van deze keuze; Paginas.tsx zet er het paginanummer achter
+  const keuze = new URLSearchParams(Object.entries({ soort, wie }).filter(([, v]) => v)).toString();
+  const basis = `/admin/activiteit${keuze ? `?${keuze}` : ""}`;
+  // Een paginanummer dat niet (meer) bestaat
+  if (pagina > 1 && pagina > totaal) redirect(basis);
+
+  const regels = alle.slice((pagina - 1) * PER_PAGINA, pagina * PER_PAGINA);
   const personen = [...new Map((mensen ?? []).filter((m) => m.wie).map((m) => [m.wie!, m.wie_naam ?? "Onbekend"])).entries()];
   const nu = new Date();
 
@@ -52,11 +66,6 @@ export default async function ActiviteitPage({ searchParams }: { searchParams: P
     if (laatste?.titel === titel) laatste.regels.push(r);
     else dagen.push({ titel, regels: [r] });
   }
-
-  const url = (p: Record<string, string | undefined>) => {
-    const s = new URLSearchParams(Object.entries({ soort, wie, ...p }).filter(([, v]) => v) as [string, string][]).toString();
-    return `/admin/activiteit${s ? `?${s}` : ""}`;
-  };
 
   return (
     <div className="adm-page">
@@ -85,11 +94,7 @@ export default async function ActiviteitPage({ searchParams }: { searchParams: P
             </ul>
           </section>
         ))}
-        {meer && (
-          <div style={{ marginTop: 20 }}>
-            <Link className="adm-btn adm-btn--ghost" href={url({ voor: String(regels[regels.length - 1].id) })}>Oudere activiteit</Link>
-          </div>
-        )}
+        <Paginas pagina={pagina} totaal={totaal} basis={basis} label="Pagina's met activiteit" />
       </div>
     </div>
   );

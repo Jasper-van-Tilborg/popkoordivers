@@ -27,6 +27,19 @@ function maakWachtwoord() {
 
 const ROL = { admin: "Beheerder", redacteur: "Redacteur", lid: "Lid" } as const;
 
+// Sorteren op de kolomkoppen. `eerst` is de richting bij de eerste klik, zoals je die het
+// vaakst wilt zien; nog een klik draait om. Wie nog nooit inlogde telt als het langst geleden.
+type Kolom = "naam" | "inlog" | "rol" | "laatst";
+const opNaam = (a: Lid, b: Lid) => (a.naam ?? a.email).localeCompare(b.naam ?? b.email, "nl");
+const ROL_VOLGORDE = { admin: 0, redacteur: 1, lid: 2 } as const;
+const KOLOMMEN: { kolom: Kolom; label: string; eerst: "op" | "af"; op: string; af: string; vergelijk: (a: Lid, b: Lid) => number }[] = [
+  { kolom: "naam", label: "Naam", eerst: "op", op: "A–Z", af: "Z–A", vergelijk: opNaam },
+  { kolom: "inlog", label: "Inlog", eerst: "op", op: "A–Z", af: "Z–A", vergelijk: (a, b) => a.email.localeCompare(b.email, "nl") },
+  { kolom: "rol", label: "Rol", eerst: "op", op: "beheerders eerst", af: "leden eerst", vergelijk: (a, b) => ROL_VOLGORDE[a.rol] - ROL_VOLGORDE[b.rol] },
+  { kolom: "laatst", label: "Laatst ingelogd", eerst: "af", op: "langst geleden eerst", af: "nieuwste eerst",
+    vergelijk: (a, b) => (a.laatst_ingelogd ? Date.parse(a.laatst_ingelogd) : 0) - (b.laatst_ingelogd ? Date.parse(b.laatst_ingelogd) : 0) },
+];
+
 const datumKort = (iso: string) => new Date(iso).toLocaleDateString("nl-NL", { day: "numeric", month: "short", year: "numeric" }).replace(".", "");
 
 function LidDrawer({ lid, eigen, sluitend, onClose, onDone }: {
@@ -170,6 +183,7 @@ function LidDrawer({ lid, eigen, sluitend, onClose, onDone }: {
 
 export default function LedenClient({ leden, eigenId, startId }: { leden: Lid[]; eigenId: string; startId?: string }) {
   const [zoek, setZoek]       = useState("");
+  const [sortering, setSortering] = useState<{ kolom: Kolom; richting: "op" | "af" }>({ kolom: "naam", richting: "op" });
   const [gekozen, setGekozen] = useState<string | null>(startId ?? null);
   const [open, sluitend]      = useNaijlen(gekozen);
   const [toast, melding]      = useToast();
@@ -181,8 +195,17 @@ export default function LedenClient({ leden, eigenId, startId }: { leden: Lid[];
 
   const gefilterd = useMemo(() => {
     const q = gewoon(zoek.trim());
-    return alle.filter((l) => !q || gewoon(l.naam ?? "").includes(q) || gewoon(l.email).includes(q));
-  }, [alle, zoek]);
+    const { vergelijk } = KOLOMMEN.find((k) => k.kolom === sortering.kolom)!;
+    const kant = sortering.richting === "op" ? 1 : -1;
+    return alle
+      .filter((l) => !q || gewoon(l.naam ?? "").includes(q) || gewoon(l.email).includes(q))
+      .sort((a, b) => kant * vergelijk(a, b) || opNaam(a, b));
+  }, [alle, zoek, sortering]);
+
+  function sorteerOp({ kolom, eerst }: (typeof KOLOMMEN)[number]) {
+    meetGlijden();
+    setSortering((s) => (s.kolom === kolom ? { kolom, richting: s.richting === "op" ? "af" : "op" } : { kolom, richting: eerst }));
+  }
 
   const admins  = leden.filter((l) => l.rol === "admin").length;
   const redacteuren = leden.filter((l) => l.rol === "redacteur").length;
@@ -191,8 +214,16 @@ export default function LedenClient({ leden, eigenId, startId }: { leden: Lid[];
     <div className="adm-empty"><p className="adm-empty-title">{zoek ? <>Niemand gevonden voor &ldquo;{zoek}&rdquo;</> : "Nog geen gebruikers"}</p></div>
   ) : (
     <>
-      <div className="adm-kolomkop adm-kolomkop--lid" aria-hidden="true">
-        <span /><span>Naam</span><span>Inlog</span><span>Rol</span><span>Laatst ingelogd</span>
+      <div className="adm-kolomkop adm-kolomkop--lid" role="group" aria-label="Sorteren">
+        <span />
+        {KOLOMMEN.map((k) => {
+          const richting = sortering.kolom === k.kolom ? sortering.richting : null;
+          return (
+            <button key={k.kolom} type="button" className="adm-liedkop-sorteer" data-actief={richting ? "" : undefined} onClick={() => sorteerOp(k)} aria-label={`${k.label}, ${richting ? `nu ${k[richting]}` : "hierop sorteren"}`}>
+              {k.label} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ transform: (richting ?? k.eerst) === "op" ? "rotate(180deg)" : undefined }}><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+          );
+        })}
       </div>
       <section className="adm-group">
         <ul className="adm-list">
