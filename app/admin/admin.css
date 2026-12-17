@@ -343,6 +343,25 @@
 .adm-logboek a:hover { color: var(--primary); }
 @media (max-width: 760px) { .adm-logboek li { grid-template-columns: 1fr; gap: 2px; } }
 
+/* Bladeren door een lange lijst (Paginas.tsx) */
+.adm-paginas { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 24px; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.adm-paginas > * { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 40px; height: 40px; padding: 0 10px; border-radius: 10px; }
+.adm-paginas a { color: var(--ink-2); text-decoration: none; transition: background-color 0.15s, color 0.15s; }
+.adm-paginas a:hover { background: #EDECE9; color: var(--ink); }
+.adm-paginas a[aria-current] { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+.adm-paginas a:has([data-laadt]) { background: #EDECE9; color: var(--ink); }
+.adm-paginas a:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.adm-paginas i { display: none; }
+.adm-paginas-uit { color: #D6D3D1; }
+.adm-paginas-gat { color: var(--ink-3); }
+/* Op de telefoon alleen pijlen en nummers, zodat alles op één regel past */
+@media (max-width: 760px) {
+  .adm-paginas { gap: 2px; }
+  .adm-paginas > * { min-width: 36px; height: 44px; padding: 0 4px; }
+  .adm-paginas-gat { min-width: 18px; }
+  .adm-paginas-woord { display: none; }
+}
+
 /* Bestuur & commissies: één regel per persoon, naam en functie naast elkaar */
 .adm-personen { list-style: none; margin: 12px 0 14px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .adm-personen li { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto; gap: 8px; align-items: center; }
@@ -779,6 +798,12 @@ html[data-vt="pagina-omhoog"]::view-transition-new(adm-pagina) { animation-name:
 .adm-liedkop-sorteer { all: unset; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; border-radius: 4px; }
 .adm-liedkop-sorteer:hover { color: var(--ink); }
 .adm-liedkop-sorteer:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+/* Gebruikers: elke kolomkop sorteert; het pijltje staat bij de gekozen kolom en bij hover */
+.adm-kolomkop--lid .adm-liedkop-sorteer { justify-self: start; padding: 8px 0; margin: -8px 0; white-space: nowrap; }
+.adm-kolomkop--lid .adm-liedkop-sorteer svg { opacity: 0; transition: opacity 0.12s; }
+.adm-kolomkop--lid .adm-liedkop-sorteer[data-actief] { color: var(--ink); }
+.adm-kolomkop--lid .adm-liedkop-sorteer:is(:hover, :focus-visible) svg { opacity: 0.5; }
+.adm-kolomkop--lid .adm-liedkop-sorteer[data-actief] svg { opacity: 1; }
 .adm-liedkop-stemmen { display: flex; gap: 5px; }
 .adm-liedkop-stemmen span { width: 24px; overflow: hidden; text-overflow: clip; white-space: nowrap; font-size: 0; }
 .adm-liedkop-stemmen span::first-letter { font-size: 12px; }
